@@ -1,13 +1,54 @@
+# Secrets & environment variables
 .env
 .env.*
 !.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.virtualenv/
+
+# Python caches, build artifacts & test/lint caches
 __pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
 .next/
+out/
 node_modules/
+
+# Datasets & large local media (keep READMEs & synthetic repo fixtures tracked)
 data/raw/
+data/vehide/image/
+data/vehide/*.json
+data/vehide/*.zip
+
+# Logs
 *.log
+
+# Hackathon admin files
 participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+
+# OS, editors & office lock files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.~lock.*#
+.vscode/
+.idea/
