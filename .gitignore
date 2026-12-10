@@ -67,3 +67,7 @@ Thumbs.db
 .~lock.*#
 .vscode/
 .idea/
+
+
+# Graphify
+graphify-out/
