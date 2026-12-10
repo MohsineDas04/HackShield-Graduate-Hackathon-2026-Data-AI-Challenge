@@ -1,7 +1,8 @@
-# Secrets & environment variables
+# Secrets, API keys & credentials
 .env
 .env.*
 !.env.example
+kaggle.json
 
 # Python virtual environments
 .venv/
@@ -22,20 +23,34 @@ dist/
 .ruff_cache/
 .coverage
 htmlcov/
+.ipynb_checkpoints/
 
 # Node / Next.js
 .next/
 out/
 node_modules/
+.turbo/
 
 # Datasets & large local media (keep READMEs & synthetic repo fixtures tracked)
+VeriClaim_ressources/Project_data/raw/
+VeriClaim_ressources/Project_data/vehide/image/
+VeriClaim_ressources/Project_data/vehide/*.json
+VeriClaim_ressources/Project_data/vehide/*.zip
 data/raw/
 data/vehide/image/
 data/vehide/*.json
 data/vehide/*.zip
 
+# Local model weights & checkpoints
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.weights
+
 # Logs
 *.log
+logs/
 
 # Hackathon admin files
 participants-github.csv
@@ -43,7 +58,7 @@ invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
 
-# OS, editors & office lock files
+# OS, editors & Office lock files
 .DS_Store
 Thumbs.db
 *.swp
@@ -52,15 +67,3 @@ Thumbs.db
 .~lock.*#
 .vscode/
 .idea/
-
-.env
-data/raw/
-data/vehide/image/
-
-.env
-data/raw/
-data/vehide/image/
-
-.env
-data/raw/
-data/vehide/image/
