@@ -1,20 +1,19 @@
 [project]
-name = "hackaton-ai"
+name = "hack"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "MohsineDas04", email = "lakmoh2004@gmail.com" }
+    { name = "anbenaay", email = "anbenaay@student.1337.ma" }
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "dotenv>=0.9.9",
-    "google-genai>=2.33.0",
+    "pypdf>=7.3.1",
 ]
 
 [project.scripts]
-hackaton-ai = "hackaton_ai:main"
+hack = "hack:main"
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
+requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"

@@ -52,3 +52,15 @@ Thumbs.db
 .~lock.*#
 .vscode/
 .idea/
+
+.env
+data/raw/
+data/vehide/image/
+
+.env
+data/raw/
+data/vehide/image/
+
+.env
+data/raw/
+data/vehide/image/
