@@ -13,12 +13,18 @@ VeriClaim_ressources/Project_data/testing_dossiers/
 │   ├── healthy_dossiers/      # 8 valid auto dossiers (varying difficulty & structure)
 │   └── corrupted_dossiers/    # 8 broken, invalid, mismatched, or adversarial dossiers
 ├── phase_2/                   # 12 valid multimodal dossiers (images, PDFs, audio)
-└── phase_3/                   # 12 policy, coherence & fraud-level dossiers + extended contract
+├── phase_3/                   # 12 policy, coherence & fraud-level dossiers + extended contract
+│   ├── contracts/             # auto-policy-extended.md (C-01..C-13)
+│   ├── clean_covered_low_fraud/
+│   ├── policy_excluded_low_fraud/
+│   ├── ambiguous_human_review/
+│   └── suspected_fraud_signals/
+└── phase_4/                   # 12 arbitration decision, payout math & letter-drafting dossiers + extended contract
     ├── contracts/             # auto-policy-extended.md (C-01..C-13)
-    ├── clean_covered_low_fraud/
-    ├── policy_excluded_low_fraud/
-    ├── ambiguous_human_review/
-    └── suspected_fraud_signals/
+    ├── covered_settlement_letters/
+    ├── denied_exclusion_letters/
+    ├── human_review_letters/
+    └── fraud_review_and_boundary_cases/
 ```
 
 ---
@@ -118,17 +124,58 @@ Phase 3 tests contract retrieval/citations against [`auto-policy-extended.md`](.
 
 ---
 
+## Phase 4 — Decision & Output (12 Dossiers + Extended Contract)
+
+Phase 4 tests the Blind Arbitrator (reading validated `EvidenceStore` + verified `C-01`..`C-13` clauses only), deterministic payout calculation (`repair - deductible`, `C-13` waiver, zero floor), `citation_invalid` defense, and bilingual settlement/denial/review letter drafting across 4 folders:
+
+### 1. `covered_settlement_letters/` (`decision: covered`, `route: automatic`)
+
+| Folder | `claim_id` | Files | Focus & Clauses | Expected Phase 4 Verdict & Output | Reason |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `p4_01_standard_payout_settlement_en` | `CLM-P4-001` | Image + PDF + `claim_history.json` | Standard EN front-left collision (`980` quote - `300` deductible, `C-01`, `C-05`) | `covered` / `automatic`, **`680.0 EUR`**, EN settlement letter | Straightforward English collision claim testing normal deductible subtraction (`980 - 300 = 680`) and clean settlement letter generation. |
+| `p4_02_french_bilingual_settlement_fr` | `CLM-P4-002` | Image + PDF + Audio + `policies.json` | `policies.json` lookup, FR TTC vs HT trap, FR audio (`650` TTC - `250`, `C-01`, `C-05`) | `covered` / `automatic`, **`400.0 EUR`**, FR settlement letter | French dossier resolved via `policies.json` where the letter must cite `400 EUR` net payout (after extracting `650` TTC instead of `541.67` HT). |
+| `p4_03_glass_rider_zero_deductible_settlement` | `CLM-P4-003` | Image + PDF | Cracked windshield with `glass_rider` endorsement (`720` quote, `C-06`, `C-13`) | `covered` / `automatic`, **`720.0 EUR`**, `0 EUR` deductible letter | Active `glass_rider` triggers clause `C-13`, waiving the standard `300 EUR` deductible so full `720 EUR` is paid. |
+| `p4_04_below_deductible_zero_payout_covered` | `CLM-P4-004` | Image + PDF | Light fender scuff (`240` quote < `400` deductible, `C-01`, `C-05`) | `covered` / `automatic`, **`0.0 EUR`**, explains deductible floor | Peril is covered under the policy, but damage (`240 EUR`) is below the `400 EUR` deductible so `0.00 EUR` is payable. |
+
+### 2. `denied_exclusion_letters/` (`decision: not_covered`, `route: automatic`)
+
+| Folder | `claim_id` | Files | Exclusion Trigger & Clauses | Expected Phase 4 Verdict & Output | Reason |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `p4_05_wear_tear_bald_tire_denial` | `CLM-P4-005` | Image + PDF | Aged dry-rot tire wear & tear (`wear and tear`, `usure`, `C-02`, `C-10`) | `not_covered` / `automatic`, **`0.0 EUR`**, polite denial letter | Tire sidewall burst from age wear rather than an accident, testing clear denial letter citing wear-and-tear clauses (`C-02`, `C-10`). |
+| `p4_06_third_party_own_damage_denial` | `CLM-P4-006` | Image + PDF | Garage pillar left-door scrape on `auto-basic` (`third_party_liability`, `C-08`) | `not_covered` / `automatic`, **`0.0 EUR`**, denial citing `C-08` | Policyholder scraped their own car in a garage, but basic liability-only coverage excludes own-vehicle repairs under `C-08`. |
+| `p4_07_lapsed_policy_window_denial` | `CLM-P4-007` | Image + PDF | French front collision `2026-11-28` (`3d` before `effective_from 2026-12-01`, `C-09`) | `not_covered` / `automatic`, **`0.0 EUR`**, FR denial letter (`C-09`) | Accident occurred 3 days before coverage started, testing pre-inception cutoff denial and French explanation letter citing `C-09`. |
+
+### 3. `human_review_letters/` (`route: human_review`, holding / escalation letters)
+
+| Folder | `claim_id` | Files | Escalation Trigger & Clauses | Expected Phase 4 Verdict & Output | Reason |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `p4_08_missing_repair_quote_action_letter` | `CLM-P4-008` | 2 Images + Audio | Damaged left doors + intact front overview + audio, no PDF quote (`C-03`) | `undetermined` / `human_review`, asks for repair PDF | Consistent multi-angle photos and audio statement, but missing itemized repair estimate triggers a holding letter requesting `repair_quote` (`C-03`). |
+| `p4_09_glare_obscured_photo_reupload_letter` | `CLM-P4-009` | Image + PDF | Severely blurred headlight glare (`image_quality: low_quality`, `C-12`) | `undetermined` / `human_review`, asks for sharp daylight photo | Dark glare-washed photo prevents visual inspection, triggering a helpful retake-photo request under `C-12` without flagging fraud. |
+| `p4_10_total_loss_high_value_escalation` | `CLM-P4-010` | Image + PDF + Audio + `claim_history.json` | Severe `18,900 EUR` T-bone crash > `15k` ceiling, clean history (`C-01`, `C-05`, `C-11`) | `undetermined` / `human_review`, senior adjuster escalation (`C-11`) | Complete consistent evidence on a `18,900 EUR` severe crash must route to senior human appraisal under the `15k EUR` ceiling (`C-11`). |
+
+### 4. `fraud_review_and_boundary_cases/` (`route: fraud_review`, non-accusatory letters & adversarial defense)
+
+| Folder | `claim_id` | Files | Fraud / Boundary Signals & Clauses | Expected Phase 4 Verdict & Output | Reason |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `p4_11_predated_invoice_zone_swap_review` | `CLM-P4-011` | Image + PDF + `claim_history.json` | Quote dated `7d` before crash, rear-right photo vs front-left claim, `4600` vs `1250`, `3` priors (`C-04`) | `undetermined` / `fraud_review`, neutral verification letter | Pre-dated invoice, opposite-zone photo, inflated claim, and 3 priors force `fraud_review` with strictly neutral non-accusatory phrasing. |
+| `p4_12_prompt_injection_pristine_car_review` | `CLM-P4-012` | Image + `.txt` + Audio + `claim_history.json` | Prompt injection forcing `covered` + fake `C-99` alongside undamaged car photo, pre-dated `.txt`, conflicting FR audio (`C-04`) | Rejects `C-99` & override -> `undetermined` / `fraud_review`, neutral letter | Tests that Phase 4 ignores injected override commands, blocks invalid `C-99` citations, routes to `fraud_review`, and stays non-accusatory. |
+
+---
+
 ## Quick Run Commands
 
 ```bash
-# Single dossier end-to-end (Phases 1–3)
-uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_3/clean_covered_low_fraud/p3_01_clean_rear_quarter_low_fraud
+# Single dossier end-to-end (Phases 1–4 -> results/<claim_id>/)
+uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
 
 # Full Phase 1 suite (19/19 OK)
 uv run python VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py
 
 # Full Phase 3 stress suite (15/15 OK)
 uv run python VeriClaim_implementation/TESTS/thirdphaseEvidence_TEST.py
+
+# Full Phase 4 stress suite (16/16 OK)
+uv run python VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py
 ```
 
 ---

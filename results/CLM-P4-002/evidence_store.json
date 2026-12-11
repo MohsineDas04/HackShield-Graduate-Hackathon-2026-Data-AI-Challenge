@@ -1,0 +1,141 @@
+{
+  "claim_id": "CLM-P4-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "Declared incident date is 2026-12-07.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-12-07",
+        "declared_at": "2026-12-09T14:20:00+00:00"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/description",
+      "claim": "Declared incident (collision): Choc arriere gauche sur le pare-chocs en reculant contre un poteau de stationnement; enfoncement localise sous le feu arriere.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision",
+        "location": "Rue Victor Hugo, Lyon",
+        "description": "Choc arriere gauche sur le pare-chocs en reculant contre un poteau de stationnement; enfoncement localise sous le feu arriere."
+      }
+    },
+    {
+      "evidence_id": "ev-form-claimed-amount",
+      "source_type": "form",
+      "source_ref": "claim.json#/estimated_amount_eur",
+      "claim": "Claimant declared an estimated repair amount of 650.00 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "estimated_amount_eur": 650.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "POL-P4-002#coverage",
+      "claim": "Policy POL-P4-002 (auto-premium) covers ['collision_damage', 'glass'] with deductible 250.00 EUR from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-P4-002",
+        "product": "auto-premium",
+        "coverages": [
+          "collision_damage",
+          "glass"
+        ],
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "deductible_eur": 250.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-1",
+      "source_type": "image",
+      "source_ref": "degats-pare-chocs-arriere.jpg",
+      "claim": "There is a prominent dent and creasing on the left corner of the rear bumper directly below the taillight, accompanied by paint scuffs and scratches extending across the bumper surface. No damage is visible on the taillight or tailgate. Rated as moderate because the bumper cover requires either specialized plastic reshaping and repainting or full replacement, estimated at around 550 EUR for parts, labor, and paint matching.",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "rear_bumper",
+        "severity": "moderate",
+        "estimated_cost_eur": 550.0,
+        "visible_damage": true,
+        "image_quality": "good"
+      }
+    },
+    {
+      "evidence_id": "ev-doc-1",
+      "source_type": "pdf",
+      "source_ref": "devis-carrosserie.pdf",
+      "claim": "CARROSSERIE DU RHONE - LYON; Type de document: Devis de reparation (repair_quote); Date du devis: 2026-12-08; Zones touchees: pare-chocs arriere (rear_bumper); Total Amount TTC: 650.00 EUR TTC",
+      "confidence": 1.0,
+      "attributes": {
+        "doc_type": "repair_quote",
+        "quote_date": "2026-12-08",
+        "damaged_zones": [
+          "pare-chocs arriere (rear_bumper)"
+        ],
+        "amount_eur": 650.0,
+        "exclusion_keywords_found": []
+      }
+    },
+    {
+      "evidence_id": "ev-audio-1",
+      "source_type": "audio",
+      "source_ref": "declaration-audio.mp3",
+      "claim": "Audio consistent (\"Bonjour, le 7 décembre 2026, j'ai recul contre un poteau rue Victor Hugo. Le pare-choc arrière gauche est enfonce. Le devis carrosserie est de 650 € TTC.\"): Date aligned: audio date 2026-12-07 matches form. Zones aligned across audio and evidence (['left_side', 'rear_bumper']). Cause narrative aligns with form description and visual impact. Amount aligned: audio states 650.00 EUR.",
+      "confidence": 0.95,
+      "attributes": {
+        "transcript": "Bonjour, le 7 décembre 2026, j'ai recul contre un poteau rue Victor Hugo. Le pare-choc arrière gauche est enfonce. Le devis carrosserie est de 650 € TTC.",
+        "spoken_incident_date": "2026-12-07",
+        "spoken_zones": [
+          "pare-choc arrière gauche"
+        ],
+        "spoken_cause": "Recul contre un poteau rue Victor Hugo",
+        "spoken_amount_eur": 650.0,
+        "audio_quality": "clear",
+        "cross_check": {
+          "consistent": true,
+          "mismatches": [],
+          "details": "Date aligned: audio date 2026-12-07 matches form. Zones aligned across audio and evidence (['left_side', 'rear_bumper']). Cause narrative aligns with form description and visual impact. Amount aligned: audio states 650.00 EUR."
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "contract#C-01",
+      "claim": "C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "contract#C-05",
+      "claim": "C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}

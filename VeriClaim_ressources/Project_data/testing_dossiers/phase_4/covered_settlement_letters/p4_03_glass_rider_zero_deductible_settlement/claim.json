@@ -1,0 +1,34 @@
+{
+  "claim_id": "CLM-P4-003",
+  "domain": "auto",
+  "declared_at": "2026-12-10T08:40:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "glass",
+    "location": "Ring Road A86 Northbound",
+    "description": "Highway gravel impact cracked the front windshield on the passenger side with radial glass fracture.",
+    "estimated_amount_eur": 720
+  },
+  "policy": {
+    "policy_id": "POL-P4-003",
+    "product": "auto-premium-glass",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage",
+      "glass",
+      "glass_rider"
+    ],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-windshield-crack.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "windshield-invoice.pdf"
+    }
+  ]
+}

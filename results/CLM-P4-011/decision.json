@@ -1,0 +1,29 @@
+{
+  "claim_id": "CLM-P4-011",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.85,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "pre_incident_quote",
+    "zone_contradiction",
+    "repeat_claim_history"
+  ],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-policy-coverage",
+    "ev-form-incident-date",
+    "ev-form-incident-description",
+    "ev-form-claimed-amount",
+    "ev-image-1",
+    "ev-doc-1",
+    "ev-contract-c-01",
+    "ev-contract-c-04",
+    "C-01",
+    "C-04"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": true,
+  "explanation": "Coverage checks pass under ev-policy-coverage and C-01 (ev-contract-c-01), as collision_damage is covered from 2026-01-01 to 2026-12-31 and the declared incident date of 2026-12-08 (ev-form-incident-date) falls within the policy period with no exclusions triggered. However, material inconsistencies require verification before a coverage determination can be made: ev-doc-1 carries a quote date of 2026-12-01 prior to the declared incident date in ev-form-incident-date; ev-image-1 depicts severe rear_bumper damage whereas ev-form-incident-description and ev-doc-1 report front_bumper and hood damage; and the claimed amount of 4600.00 EUR in ev-form-claimed-amount diverges from the 1250.00 EUR invoice in ev-doc-1. Given these critical contradictions and a fraud score of 0.85, the claim is undetermined and routed to fraud_review for neutral verification under C-04 (ev-contract-c-04).",
+  "letter_draft": "Subject: Claim Status Update: Pending Additional Verification – Claim CLM-P4-011 (Policy POL-P4-011)\nClaim ID: CLM-P4-011\nLetter Type: pending_review\nCited Clauses: C-01, C-04\nNet Settlement: 0.00 EUR\n\nDear Policyholder,\n\nWe are writing to provide you with an update regarding your claim CLM-P4-011 under policy POL-P4-011 for the incident reported on December 8, 2026.\n\nFollowing our initial assessment under Policy Clause C-01, we confirm that the reported incident date falls within your active policy coverage period. However, a final coverage determination cannot be completed at this time. Pursuant to Policy Clause C-04, your file has been placed under pending review while complementary documentation review and a workshop inspection are in progress to verify the consistency of the submitted claim details, repair documentation, and vehicle damage records.\n\nPlease note that this is a standard verification step and no final decision has been made. Accordingly, no payout (0.00 EUR) has been authorized while this review is ongoing. Should our team require any additional documentation or need to schedule an inspection appointment with the repair facility, a claims specialist will contact you promptly.\n\nWe appreciate your patience and cooperation as we complete our review. If you have any questions or wish to submit supporting records, please reply to this communication referencing claim CLM-P4-011.\n\nSincerely,\n\nPolicyholder Communications\nVeriClaim Claims Department\n"
+}

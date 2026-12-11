@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-P4-006",
+  "domain": "auto",
+  "declared_at": "2026-12-10T17:10:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "collision",
+    "location": "Underground public car park level B2",
+    "description": "Scraped left front and rear doors against a concrete garage pillar while turning out of a tight parking stall.",
+    "estimated_amount_eur": 1450
+  },
+  "policy": {
+    "policy_id": "POL-P4-006",
+    "product": "auto-basic",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "third_party_liability"
+    ],
+    "deductible_eur": 0
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-garage-left-scrape.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "repair-estimate.pdf"
+    }
+  ]
+}

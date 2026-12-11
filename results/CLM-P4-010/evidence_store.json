@@ -1,0 +1,160 @@
+{
+  "claim_id": "CLM-P4-010",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "Declared incident date is 2026-12-08.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-12-08",
+        "declared_at": "2026-12-09T11:50:00+00:00"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/description",
+      "claim": "Declared incident (collision): High-speed guardrail collision crushing the front bumper, hood, left fender, left doors, shattering the windshield, and deploying side curtain airbags.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision",
+        "location": "Highway Interchange M4",
+        "description": "High-speed guardrail collision crushing the front bumper, hood, left fender, left doors, shattering the windshield, and deploying side curtain airbags."
+      }
+    },
+    {
+      "evidence_id": "ev-form-claimed-amount",
+      "source_type": "form",
+      "source_ref": "claim.json#/estimated_amount_eur",
+      "claim": "Claimant declared an estimated repair amount of 18900.00 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "estimated_amount_eur": 18900.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "POL-P4-010#coverage",
+      "claim": "Policy POL-P4-010 (auto-premium) covers ['collision_damage', 'glass'] with deductible 500.00 EUR from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-P4-010",
+        "product": "auto-premium",
+        "coverages": [
+          "collision_damage",
+          "glass"
+        ],
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "deductible_eur": 500.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-1",
+      "source_type": "image",
+      "source_ref": "damage-catastrophic-suv.jpg",
+      "claim": "Severe front-left collision damage: the front bumper, grille, and left headlight are sheared away exposing the radiator, wiring, and crash rail; the hood and left front fender are heavily crumpled; the left front door is deeply dented with a missing mirror and shattered glass; the windshield is extensively cracked; the left A-pillar/roof rail is buckled; and side curtain airbags have deployed. Extensive structural, bodywork, glass, and airbag replacement costs easily reach around 11,500 EUR.",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "front_bumper",
+        "severity": "severe",
+        "estimated_cost_eur": 11500.0,
+        "visible_damage": true,
+        "image_quality": "good"
+      }
+    },
+    {
+      "evidence_id": "ev-doc-1",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.pdf",
+      "claim": "SUBARU REGIONAL COLLISION & FRAME CENTER | Document Type: Repair Quote | Quote Date: 2026-12-09 | Damaged Zones: front_bumper, hood, left_side, windshield, underbody_mechanical | Total Amount TTC: 18900.00 EUR",
+      "confidence": 1.0,
+      "attributes": {
+        "doc_type": "repair_quote",
+        "quote_date": "2026-12-09",
+        "damaged_zones": [
+          "front_bumper",
+          "hood",
+          "left_side",
+          "windshield",
+          "underbody_mechanical"
+        ],
+        "amount_eur": 18900.0,
+        "exclusion_keywords_found": []
+      }
+    },
+    {
+      "evidence_id": "ev-audio-1",
+      "source_type": "audio",
+      "source_ref": "statement.mp3",
+      "claim": "Audio consistent (\"I spun on black ice on December 8th, 2026 at Interchange M4 and hit the barrier hard on the front left corner and left doors. The windshield shattered and the c\"): Date aligned: audio date 2026-12-08 matches form. Zones aligned across audio and evidence (['front_bumper', 'left_side', 'windshield']). Cause narrative aligns with form description and visual impact. Amount aligned: audio states 18900.00 EUR.",
+      "confidence": 0.98,
+      "attributes": {
+        "transcript": "I spun on black ice on December 8th, 2026 at Interchange M4 and hit the barrier hard on the front left corner and left doors. The windshield shattered and the curtain airbags deployed. The dealer repair quote is 18,900 euros.",
+        "spoken_incident_date": "2026-12-08",
+        "spoken_zones": [
+          "front left corner",
+          "left doors",
+          "windshield",
+          "curtain airbags"
+        ],
+        "spoken_cause": "Spun on black ice at Interchange M4 and hit the barrier hard.",
+        "spoken_amount_eur": 18900.0,
+        "audio_quality": "clear",
+        "cross_check": {
+          "consistent": true,
+          "mismatches": [],
+          "details": "Date aligned: audio date 2026-12-08 matches form. Zones aligned across audio and evidence (['front_bumper', 'left_side', 'windshield']). Cause narrative aligns with form description and visual impact. Amount aligned: audio states 18900.00 EUR."
+        }
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "contract#C-01",
+      "claim": "C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "contract#C-05",
+      "claim": "C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-11",
+      "source_type": "contract",
+      "source_ref": "contract#C-11",
+      "claim": "C-11 (High-value and total-loss escalation): Any claim with an estimated repair amount exceeding 15,000 EUR or severe structural total-loss damage requires mandatory human adjuster review before settlement, even when all evidence is consistent.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-11",
+        "title": "High-value and total-loss escalation",
+        "text": "Any claim with an estimated repair amount exceeding 15,000 EUR or severe structural total-loss damage requires mandatory human adjuster review before settlement, even when all evidence is consistent."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}

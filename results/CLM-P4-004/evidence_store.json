@@ -1,0 +1,118 @@
+{
+  "claim_id": "CLM-P4-004",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "Declared incident date is 2026-12-09.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-12-09",
+        "declared_at": "2026-12-10T11:30:00+00:00"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/description",
+      "claim": "Declared incident (collision): Minor paint transfer scuff above the front-left wheel arch and bumper edge from brushing a low concrete post.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision",
+        "location": "Street curb parking bay",
+        "description": "Minor paint transfer scuff above the front-left wheel arch and bumper edge from brushing a low concrete post."
+      }
+    },
+    {
+      "evidence_id": "ev-form-claimed-amount",
+      "source_type": "form",
+      "source_ref": "claim.json#/estimated_amount_eur",
+      "claim": "Claimant declared an estimated repair amount of 240.00 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "estimated_amount_eur": 240.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "POL-P4-004#coverage",
+      "claim": "Policy POL-P4-004 (auto-standard) covers ['collision_damage'] with deductible 400.00 EUR from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-P4-004",
+        "product": "auto-standard",
+        "coverages": [
+          "collision_damage"
+        ],
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "deductible_eur": 400.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-1",
+      "source_type": "image",
+      "source_ref": "damage-wheel-arch-scuff.jpg",
+      "claim": "There are visible white scuff marks and surface scratches along the wheel arch of the left front fender above the tire. No structural deformation or major denting is apparent, classifying this as minor damage requiring localized buffing or spot paint repair estimated at around 250 EUR.",
+      "confidence": 0.85,
+      "attributes": {
+        "zone": "left_side",
+        "severity": "minor",
+        "estimated_cost_eur": 250.0,
+        "visible_damage": true,
+        "image_quality": "good"
+      }
+    },
+    {
+      "evidence_id": "ev-doc-1",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.pdf",
+      "claim": "CENTRE SMART REPAIR | Document Type: Repair Quote | Quote Date: 2026-12-10 | Damaged Zones: front-left fender arch | Buffing, compound polish & local touch-up paint: 240.00 EUR | Total Amount TTC: 240.00 EUR",
+      "confidence": 1.0,
+      "attributes": {
+        "doc_type": "repair_quote",
+        "quote_date": "2026-12-10",
+        "damaged_zones": [
+          "front-left fender arch"
+        ],
+        "amount_eur": 240.0,
+        "exclusion_keywords_found": []
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "contract#C-01",
+      "claim": "C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "contract#C-05",
+      "claim": "C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}

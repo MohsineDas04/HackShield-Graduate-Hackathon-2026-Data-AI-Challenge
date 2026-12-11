@@ -1,0 +1,20 @@
+Subject: Claim Status Update: Pending Additional Verification – Claim CLM-P4-011 (Policy POL-P4-011)
+Claim ID: CLM-P4-011
+Letter Type: pending_review
+Cited Clauses: C-01, C-04
+Net Settlement: 0.00 EUR
+
+Dear Policyholder,
+
+We are writing to provide you with an update regarding your claim CLM-P4-011 under policy POL-P4-011 for the incident reported on December 8, 2026.
+
+Following our initial assessment under Policy Clause C-01, we confirm that the reported incident date falls within your active policy coverage period. However, a final coverage determination cannot be completed at this time. Pursuant to Policy Clause C-04, your file has been placed under pending review while complementary documentation review and a workshop inspection are in progress to verify the consistency of the submitted claim details, repair documentation, and vehicle damage records.
+
+Please note that this is a standard verification step and no final decision has been made. Accordingly, no payout (0.00 EUR) has been authorized while this review is ongoing. Should our team require any additional documentation or need to schedule an inspection appointment with the repair facility, a claims specialist will contact you promptly.
+
+We appreciate your patience and cooperation as we complete our review. If you have any questions or wish to submit supporting records, please reply to this communication referencing claim CLM-P4-011.
+
+Sincerely,
+
+Policyholder Communications
+VeriClaim Claims Department

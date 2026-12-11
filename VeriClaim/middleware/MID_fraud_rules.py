@@ -199,13 +199,23 @@ def check_unrelated_or_stock_media(
 
     flagged_ids: list[str] = []
     reasons: list[str] = []
+    any_visible_damage = any(
+        bool(img.attributes.get("visible_damage"))
+        and str(img.attributes.get("image_quality") or "good") != "unrelated_or_stock"
+        for img in image_evidences
+    )
     for img in image_evidences:
         quality = str(img.attributes.get("image_quality") or "good")
         visible = bool(img.attributes.get("visible_damage"))
         if quality == "unrelated_or_stock":
             flagged_ids.append(img.evidence_id)
             reasons.append(f"{img.evidence_id} image_quality='unrelated_or_stock'")
-        elif quality != "low_quality" and not visible and max_amount >= NON_TRIVIAL_CLAIM_EUR_THRESHOLD:
+        elif (
+            not any_visible_damage
+            and quality != "low_quality"
+            and not visible
+            and max_amount >= NON_TRIVIAL_CLAIM_EUR_THRESHOLD
+        ):
             flagged_ids.append(img.evidence_id)
             reasons.append(
                 f"{img.evidence_id} visible_damage=false against {max_amount:.2f} EUR claim"

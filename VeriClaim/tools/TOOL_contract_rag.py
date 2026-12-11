@@ -8,13 +8,43 @@ DEFAULT_CONTRACT_PATH = Path(
     "VeriClaim_ressources/Project_data/synthetic-dataset/contracts/auto-policy-synthetic.md"
 )
 
-CLAUSE_HEADER_RE = re.compile(r"^##\s+Clause\s+(C-\d+)\s*-\s*(.+)$", re.MULTILINE)
+CLAUSE_HEADER_RE = re.compile(
+    r"^##\s+Clause\s+(C-\d+)\s*-\s*(.+)$", re.MULTILINE
+)
 
 CLAUSE_TAGS: dict[str, list[str]] = {
-    "C-01": ["collision", "collision_damage", "effective", "dates", "covered", "consistent"],
-    "C-02": ["mechanical", "mechanical_failure", "panne", "wear", "usure", "excluded"],
-    "C-03": ["evidence", "proof", "missing", "document", "photo", "human_review"],
-    "C-04": ["contradiction", "fraud", "mismatch", "history", "predated", "fraud_review"],
+    "C-01": [
+        "collision",
+        "collision_damage",
+        "effective",
+        "dates",
+        "covered",
+        "consistent",
+    ],
+    "C-02": [
+        "mechanical",
+        "mechanical_failure",
+        "panne",
+        "wear",
+        "usure",
+        "excluded",
+    ],
+    "C-03": [
+        "evidence",
+        "proof",
+        "missing",
+        "document",
+        "photo",
+        "human_review",
+    ],
+    "C-04": [
+        "contradiction",
+        "fraud",
+        "mismatch",
+        "history",
+        "predated",
+        "fraud_review",
+    ],
     "C-05": ["deductible", "franchise", "payout", "eligible", "accepted"],
     "C-06": ["glass", "windshield", "sunroof"],
     "C-07": ["storm", "hail", "branch", "natural"],
@@ -38,7 +68,9 @@ def parse_contract_clauses(
     raw = read_text_file(contract_path)
     matches = list(CLAUSE_HEADER_RE.finditer(raw))
     if not matches:
-        raise ValueError(f"invalid_input: no clauses found in contract '{contract_path}'")
+        raise ValueError(
+            f"invalid_input: no clauses found in contract '{contract_path}'"
+        )
 
     clauses: list[ContractClause] = []
     for idx, match in enumerate(matches):
@@ -46,11 +78,17 @@ def parse_contract_clauses(
         title = match.group(2).strip()
         start = match.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(raw)
-        body = " ".join(line.strip() for line in raw[start:end].splitlines() if line.strip())
+        body = " ".join(
+            line.strip()
+            for line in raw[start:end].splitlines()
+            if line.strip()
+        )
         if not body:
             continue
 
-        tags = list(dict.fromkeys([*CLAUSE_TAGS.get(clause_id, []), *_tokenize(title)]))
+        tags = list(
+            dict.fromkeys([*CLAUSE_TAGS.get(clause_id, []), *_tokenize(title)])
+        )
         clauses.append(
             ContractClause(
                 clause_id=clause_id,
@@ -61,7 +99,9 @@ def parse_contract_clauses(
         )
 
     if not clauses:
-        raise ValueError(f"invalid_input: parsed zero non-empty clauses from '{contract_path}'")
+        raise ValueError(
+            f"invalid_input: parsed zero non-empty clauses from '{contract_path}'"
+        )
     return clauses
 
 
@@ -81,7 +121,9 @@ def retrieve_clauses_bm25(
     ]
     bm25 = BM25Okapi(corpus)
     query_tokens = _tokenize(query)
-    raw_scores = bm25.get_scores(query_tokens) if query_tokens else [0.0] * len(clauses)
+    raw_scores = (
+        bm25.get_scores(query_tokens) if query_tokens else [0.0] * len(clauses)
+    )
     max_bm25 = max(raw_scores) if len(raw_scores) else 0.0
 
     triggered = set(rule_trigger_ids or [])

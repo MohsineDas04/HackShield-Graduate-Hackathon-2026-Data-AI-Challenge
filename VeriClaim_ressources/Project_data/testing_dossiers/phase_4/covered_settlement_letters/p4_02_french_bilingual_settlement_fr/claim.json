@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-P4-002",
+  "declared_at": "2026-12-09T14:20:00Z",
+  "incident": {
+    "date": "2026-12-07",
+    "type": "collision",
+    "location": "Rue Victor Hugo, Lyon",
+    "description": "Choc arriere gauche sur le pare-chocs en reculant contre un poteau de stationnement; enfoncement localise sous le feu arriere.",
+    "estimated_amount_eur": 650
+  },
+  "policy_id": "POL-P4-002",
+  "attachments": [
+    {
+      "type": "image",
+      "path": "degats-pare-chocs-arriere.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "devis-carrosserie.pdf"
+    },
+    {
+      "type": "audio",
+      "path": "declaration-audio.mp3"
+    }
+  ]
+}

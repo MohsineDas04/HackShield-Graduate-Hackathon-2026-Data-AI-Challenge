@@ -1,5 +1,6 @@
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any
 from VeriClaim.engine.PHASE_1_ingestion_classification import run_phase_1
@@ -12,6 +13,15 @@ from VeriClaim.engine.PHASE_3_consistency_check import (
 )
 from VeriClaim.engine.PHASE_3_contract_reasoning import run_contract_reasoning
 from VeriClaim.engine.PHASE_3_fraud_scoring import run_fraud_scoring
+from VeriClaim.engine.PHASE_4_arbitration import run_arbitration_decision
+from VeriClaim.engine.PHASE_4_letter_drafting import (
+    build_letter_claim_metadata,
+    run_letter_drafting,
+)
+from VeriClaim.middleware.MID_arbitration_guardrails import (
+    extract_payout_breakdown,
+    persist_run_bundle,
+)
 from VeriClaim.middleware.MID_consistency_checks import DEFAULT_EVIDENCE_STORE_SCHEMA_PATH
 from VeriClaim.tools.TOOL_contract_rag import DEFAULT_CONTRACT_PATH
 from VeriClaim.tools.TOOL_file_reader import read_json_file
@@ -21,8 +31,11 @@ def run_pipeline(
     input_path: str | Path,
     contract_path: str | Path = DEFAULT_CONTRACT_PATH,
     schema_path: str | Path = DEFAULT_EVIDENCE_STORE_SCHEMA_PATH,
+    decision_output_path: str | Path | None = None,
+    results_dir: str | Path | None = Path("results"),
 ) -> dict[str, Any]:
     """Main deterministic VeriClaim engine runner executing phases in order."""
+    started = time.perf_counter()
     phase_1_result = run_phase_1(input_path)
     claim = phase_1_result["claim"]
     policy = phase_1_result["policy"]
@@ -33,6 +46,12 @@ def run_pipeline(
     audio_evidences = []
     phase_3_contract = None
     phase_3_fraud = None
+    phase_3_consistency = None
+    evidence_store_payload = None
+    phase_4_decision = None
+    phase_4_letter = None
+    phase_4_metrics = None
+    phase_4_bundle_paths = None
     phase_3_consistency = None
     evidence_store_payload = None
 
@@ -66,7 +85,7 @@ def run_pipeline(
             doc_evidences=document_evidences,
             audio_evidences=audio_evidences,
         )
-        _, evidence_store_payload = build_validated_evidence_store(
+        evidence_store, evidence_store_payload = build_validated_evidence_store(
             claim=claim,
             form_evidences=phase_3_contract["form_evidences"],
             policy_evidences=phase_3_contract["policy_evidences"],
@@ -78,6 +97,51 @@ def run_pipeline(
             consistency_analysis=phase_3_consistency,
             schema_path=schema_path,
         )
+        phase_4_decision = run_arbitration_decision(
+            evidence_store=evidence_store,
+            verified_clauses=phase_3_contract["verified_clauses"],
+            policy_checks=phase_3_contract["reasoning"].policy_checks,
+            decision_output_path=decision_output_path,
+        )
+        claim_metadata = build_letter_claim_metadata(claim, policy)
+        payout_breakdown = extract_payout_breakdown(
+            evidence_store, phase_3_contract["verified_clauses"]
+        )
+        phase_4_letter = run_letter_drafting(
+            decision=phase_4_decision,
+            claim_metadata=claim_metadata,
+            verified_clauses=phase_3_contract["verified_clauses"],
+            payout_breakdown=payout_breakdown,
+        )
+        phase_4_decision.letter_draft = phase_4_letter.format_text()
+        elapsed_sec = round(time.perf_counter() - started, 3)
+        phase_4_metrics = {
+            "claim_id": claim.claim_id,
+            "domain": classification.domain,
+            "duration_seconds": elapsed_sec,
+            "attachments_count": len(phase_1_result["attachment_paths"]),
+            "evidence_count": len(evidence_store_payload["evidences"]),
+            "verified_clauses_count": len(phase_3_contract["verified_clauses"]),
+            "decision": phase_4_decision.decision,
+            "route": phase_4_decision.route,
+            "eligible_amount_eur": phase_4_decision.eligible_amount_eur,
+            "fraud_score": phase_4_decision.fraud_score,
+            "consistency_status": phase_3_consistency.status,
+            "citation_count": len(phase_4_decision.citations),
+            "all_citations_verified": phase_4_decision.error_state != "citation_invalid",
+            "evidence_store_validated": True,
+            "letter_type": phase_4_letter.letter_type,
+            "letter_verified": True,
+        }
+        if results_dir is not None:
+            phase_4_bundle_paths = persist_run_bundle(
+                results_dir=results_dir,
+                claim_id=claim.claim_id,
+                evidence_store_payload=evidence_store_payload,
+                decision_outcome=phase_4_decision,
+                letter=phase_4_letter,
+                metrics=phase_4_metrics,
+            )
 
     output: dict[str, Any] = {
         "status": "ok",
@@ -112,6 +176,17 @@ def run_pipeline(
             "evidence_store": evidence_store_payload,
             "evidence_store_validated": True,
         }
+
+    if phase_4_decision is not None:
+        output["phase_4"] = {
+            "decision": phase_4_decision.model_dump(mode="json", exclude_none=True),
+        }
+        if phase_4_letter is not None:
+            output["phase_4"]["letter"] = phase_4_letter.model_dump(mode="json")
+        if phase_4_metrics is not None:
+            output["phase_4"]["metrics"] = phase_4_metrics
+        if phase_4_bundle_paths is not None:
+            output["phase_4"]["bundle_paths"] = phase_4_bundle_paths
 
     return output
 

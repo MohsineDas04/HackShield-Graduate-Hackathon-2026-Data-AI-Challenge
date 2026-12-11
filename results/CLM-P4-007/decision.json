@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-P4-007",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-coverage",
+    "ev-contract-c-09",
+    "ev-contract-c-01",
+    "C-09",
+    "C-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "The claim is not covered and is routed to automatic rejection because the declared incident date of 2026-11-28 (ev-form-incident-date) falls before the policy effective period of 2026-12-01 to 2027-11-30 (ev-policy-coverage). Under C-09 (ev-contract-c-09) and C-01 (ev-contract-c-01), no coverage applies when the incident occurs outside the policy effective dates.",
+  "letter_draft": "Subject: Notification de refus de garantie – Dossier sinistre CLM-P4-007 (Police POL-P4-007)\nClaim ID: CLM-P4-007\nLetter Type: coverage_denial\nCited Clauses: C-09, C-01\nNet Settlement: 0.00 EUR\n\nMadame, Monsieur,\n\nNous accusons réception de votre déclaration de sinistre enregistrée sous la référence CLM-P4-007 au titre du contrat d'assurance POL-P4-007, concernant un événement déclaré en date du 28 novembre 2026 (2026-11-28).\n\nAprès examen complet des éléments de votre dossier, nous sommes au regret de vous informer que nous ne pouvons pas accorder notre garantie pour ce sinistre.\n\nMotif du refus de prise en charge :\nVotre contrat POL-P4-007 n'a pris effet que pour la période allant du 1er décembre 2026 au 30 novembre 2027 (2026-12-01 au 2027-11-30). La date de sinistre déclarée, soit le 28 novembre 2026, est donc antérieure à la date de prise d'effet de votre couverture.\n\nCette décision repose sur les dispositions contractuelles suivantes :\n- Clause C-09 (Période d'effet de la police) : aucune garantie ne s'applique si la date de sinistre déclarée est antérieure à la date de prise d'effet ou postérieure à la date d'échéance de la police.\n- Clause C-01 (Dommages par collision) : les dommages par collision ne sont couverts que lorsque l'incident survient pendant la période d'effet de la police et que les dommages constatés sont cohérents avec l'événement déclaré.\n\nEn conséquence, bien que le devis vérifié s'élève à 4 800,00 EUR et que la franchise contractuelle applicable soit de 350,00 EUR, le montant de l'indemnisation nette s'élève à 0,00 EUR (0.0 EUR).\n\nVoies de recours et réclamations :\nSi vous estimez que cette décision repose sur une erreur matérielle ou si vous disposez de justificatifs complémentaires attestant d'une date de sinistre différente, vous pouvez adresser une demande de réexamen par écrit dans un délai de deux mois à notre Service Réclamations :\n- Par courrier électronique : reclamations@vericlaim.fr (en rappelant la référence CLM-P4-007)\n- Par courrier postal : VeriClaim – Service Réclamations, TSA 10000, 75000 Paris\n\nSi le désaccord persiste après réponse de notre Service Réclamations, vous aurez la faculté de saisir gratuitement le Médiateur de l'Assurance (www.mediation-assurance.org).\n\nNous restons à votre disposition pour toute précision complémentaire et vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\nLe Service Indemnisation VeriClaim\n"
+}

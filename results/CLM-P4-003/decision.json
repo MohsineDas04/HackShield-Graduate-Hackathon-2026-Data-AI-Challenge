@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-P4-003",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 720.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-incident-description",
+    "ev-form-claimed-amount",
+    "ev-policy-coverage",
+    "ev-image-1",
+    "ev-doc-1",
+    "ev-contract-c-06",
+    "ev-contract-c-05",
+    "ev-contract-c-13",
+    "C-06",
+    "C-05",
+    "C-13"
+  ],
+  "confidence": 0.98,
+  "needs_human_review": false,
+  "explanation": "The claim is covered and routed to automatic processing. The declared incident date of 2026-12-09 (ev-form-incident-date) falls within the active policy period of 2026-01-01 to 2026-12-31 (ev-policy-coverage). The declared highway gravel impact cracking the front windshield (ev-form-incident-description) is a covered glass breakage peril under C-06 (ev-contract-c-06), as 'glass' is active in the policy coverages (ev-policy-coverage). The windshield damage and 720.00 EUR repair cost are corroborated consistently across the claimant's estimate (ev-form-claimed-amount), the damage photograph showing passenger-side windshield spiderweb cracks (ev-image-1), and the repair invoice for 720.00 EUR (ev-doc-1), with no exclusions triggered, consistent evidence, and a fraud score of 0.0. Additionally, because the policy carries the 'glass_rider' endorsement (ev-policy-coverage), C-13 (ev-contract-c-13) applies notwithstanding C-05 (ev-contract-c-05) and waives the standard 300.00 EUR deductible to 0 EUR.",
+  "letter_draft": "Subject: Settlement Approval Notice – Claim CLM-P4-003 (Policy POL-P4-003)\nClaim ID: CLM-P4-003\nLetter Type: settlement_approval\nCited Clauses: C-06, C-05, C-13\nNet Settlement: 720.00 EUR\n\nDear Policyholder,\n\nRe: Settlement Approval for Claim CLM-P4-003\nPolicy Number: POL-P4-003\nIncident Date: 2026-12-09\n\nWe are pleased to inform you that VeriClaim has completed the review of your claim (CLM-P4-003) regarding the front windshield damage caused by highway gravel impact on 2026-12-09. Your claim has been approved for full settlement.\n\nCoverage Assessment & Policy Clauses:\n- Clause C-06 (Glass and windshield coverage): Under your active policy POL-P4-003, glass coverage is active, and front windshield glass breakage is a covered peril.\n- Clause C-05 (Deductible): Normally, the standard policy deductible of 300.00 EUR stated in your policy is subtracted from the eligible repair amount.\n- Clause C-13 (Glass protection rider (Avenant)): Because your policy carries the active 'glass_rider' endorsement, Clause C-13 applies notwithstanding Clause C-05 and Clause C-06, waiving your standard 300.00 EUR deductible and reducing your effective deductible to 0.00 EUR.\n\nSettlement Breakdown:\n- Verified Repair Estimate / Invoice: 720.00 EUR\n- Standard Policy Deductible (Clause C-05): 300.00 EUR\n- Deductible Waiver Applied (Clause C-13): -300.00 EUR\n- Applicable Deductible: 0.00 EUR\n- Net Settlement Payout: 720.00 EUR\n\nNext Steps – Payment & Repair Release:\nYour net settlement payout of 720.00 EUR has been authorized for release. Payment will be issued via bank transfer to your designated bank account on file within 3 to 5 business days. Your repair authorization is also released immediately, allowing you to proceed with or finalize the windshield repair at your chosen repair facility using the verified 720.00 EUR invoice.\n\nIf you have any questions regarding this settlement or need to confirm your bank transfer details, please contact VeriClaim Policyholder Support and reference Claim ID CLM-P4-003.\n\nSincerely,\n\nPolicyholder Communications Specialist\nVeriClaim Claims Department\n"
+}

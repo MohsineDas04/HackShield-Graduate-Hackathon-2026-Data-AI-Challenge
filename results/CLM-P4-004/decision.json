@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-P4-004",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-incident-description",
+    "ev-form-claimed-amount",
+    "ev-policy-coverage",
+    "ev-image-1",
+    "ev-doc-1",
+    "ev-contract-c-01",
+    "ev-contract-c-05",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.96,
+  "needs_human_review": false,
+  "explanation": "The claim is covered and routed for automatic processing. The declared collision incident on 2026-12-09 (ev-form-incident-date, ev-form-incident-description) falls within the effective dates 2026-01-01 to 2026-12-31 of policy POL-P4-004, which covers collision_damage (ev-policy-coverage). The reported minor scuff on the front-left wheel arch is consistent with the visual inspection (ev-image-1) and the repair quote of 240.00 EUR (ev-doc-1, ev-form-claimed-amount), with no exclusions triggered and zero fraud signals, satisfying C-01 (ev-contract-c-01). Per C-05 (ev-contract-c-05), the policy deductible of 400.00 EUR (ev-policy-coverage) is subtracted from the eligible repair amount of 240.00 EUR upon acceptance.",
+  "letter_draft": "Subject: Claim Settlement Decision – Claim CLM-P4-004 (Policy POL-P4-004)\nClaim ID: CLM-P4-004\nLetter Type: settlement_approval\nCited Clauses: C-01, C-05\nNet Settlement: 0.00 EUR\n\nDear Policyholder,\n\nWe are writing to inform you of the final settlement decision for your claim CLM-P4-004 under policy POL-P4-004 regarding the collision incident on 2026-12-09.\n\nCoverage Decision: Approved (Covered)\nFollowing a review of your claim submission, visual inspection of the minor scuff on the front-left wheel arch, and the submitted repair documentation, we confirm that your claim is covered under Clause C-01 (Collision damage): \"Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.\" The incident occurred within your policy's effective period (2026-01-01 to 2026-12-31), and the reported damage is consistent with the declared event.\n\nSettlement Breakdown:\n- Verified Repair Estimate: 240.00 EUR\n- Applicable Policy Deductible: 400.00 EUR\n- Net Settlement Payout: 0.00 EUR\n\nExplanation of Payout (Clause C-05):\nUnder Clause C-05 (Deductible): \"When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.\" Because the verified repair estimate of 240.00 EUR is below your applicable policy deductible of 400.00 EUR, subtracting the deductible from the eligible repair amount results in a net settlement payout of 0.00 EUR.\n\nNext Steps for Payment and Repair Release:\nBecause the net settlement payout is 0.00 EUR, no bank-transfer disbursement will be issued by VeriClaim for this claim. Your claim is formally closed as approved, and you are authorized to proceed directly with your chosen repair facility to complete the repairs at your own expense under the deductible threshold. Should you have any questions regarding this decision or wish to request a copy of your claim file, please contact our Policyholder Support team referencing claim CLM-P4-004.\n\nSincerely,\nPolicyholder Communications\nVeriClaim\n"
+}

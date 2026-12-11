@@ -1,0 +1,22 @@
+{
+  "claim_id": "CLM-P4-006",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-policy-coverage",
+    "ev-form-incident-description",
+    "ev-doc-1",
+    "ev-image-1",
+    "ev-contract-c-08",
+    "C-08",
+    "C-01"
+  ],
+  "confidence": 1.0,
+  "needs_human_review": false,
+  "explanation": "The claim is not covered and is routed to automatic processing. Although the incident described in ev-form-incident-description and evidenced by ev-image-1 and ev-doc-1 occurred within the policy effective dates shown in ev-policy-coverage (ev-form-incident-date), the policy only provides third_party_liability coverage (ev-policy-coverage). Under C-08 (ev-contract-c-08), policies limited to third_party_liability cover damage caused to third parties and exclude repair costs to the policyholder's own vehicle, meaning collision coverage under C-01 does not apply to this uncovered peril.",
+  "letter_draft": "Subject: Notice of Claim Decision: Coverage Denial for Claim CLM-P4-006 (Policy POL-P4-006)\nClaim ID: CLM-P4-006\nLetter Type: coverage_denial\nCited Clauses: C-08, C-01\nNet Settlement: 0.00 EUR\n\nDear Policyholder,\n\nWe are writing to inform you of the formal coverage decision regarding your claim (Claim ID: CLM-P4-006) under Policy POL-P4-006 for the incident dated 2026-12-09.\n\nDecision Summary\nAfter reviewing the submitted incident documentation, photographs, repair quote, and your policy terms, VeriClaim has determined that this claim is NOT COVERED. Accordingly, the approved payout amount is EUR 0.00.\n\nReason for Denial and Policy Basis\nWhile our review confirmed that the reported incident occurred within the effective dates of Policy POL-P4-006, your policy coverage is limited strictly to third-party liability. Under the applicable terms of your policy:\n\n- Clause C-08 (Third-party liability only): \"Policies limited to `third_party_liability` cover bodily injury or property damage caused to third parties and exclude repair costs to the policyholder's own vehicle.\"\n- Clause C-01 (Collision damage): \"Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.\"\n\nBecause Policy POL-P4-006 provides only third-party liability coverage under Clause C-08, collision coverage under Clause C-01 does not apply to this claim, and repair costs for damage to your own vehicle are excluded.\n\nClaim Financial Summary\n- Verified Repair Quote: EUR 1,450.00\n- Policy Deductible: EUR 0.00\n- Effective Deductible: EUR 0.00\n- Eligible Covered Amount: EUR 0.00\n- Net Payout Amount: EUR 0.00\n\nDispute and Appeal Instructions\nIf you believe this decision was made in error or if you have additional documentation that may affect the coverage determination, you may submit a formal written appeal within 30 days of receiving this notice. Please include your Claim ID (CLM-P4-006), Policy ID (POL-P4-006), and any supporting evidence, and send your request to:\n\nVeriClaim Claims Appeals Department\nEmail: appeals@vericlaim.example.com\nPhone: +1-800-555-0199 (Mon-Fri, 08:00-18:00)\nReference: Appeal for Claim CLM-P4-006\n\nSincerely,\nPolicyholder Communications Specialist\nVeriClaim Claims Department\n"
+}

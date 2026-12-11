@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-P4-002",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 400.0,
+  "citations": [
+    "C-01",
+    "C-05",
+    "ev-policy-coverage",
+    "ev-form-incident-date",
+    "ev-form-incident-description",
+    "ev-form-claimed-amount",
+    "ev-image-1",
+    "ev-doc-1",
+    "ev-audio-1",
+    "ev-contract-c-01",
+    "ev-contract-c-05"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": false,
+  "explanation": "The claim is covered and routed for automatic processing. The incident date (2026-12-07 in ev-form-incident-date) falls within the policy effective period (2026-01-01 to 2026-12-31 in ev-policy-coverage), and the collision peril declared in ev-form-incident-description is covered under ev-policy-coverage and C-01 (ev-contract-c-01) with no exclusions triggered. All supporting evidence is consistent with zero fraud signals: the rear bumper damage in ev-image-1, the repair quote of 650.00 EUR in ev-doc-1, the declared amount in ev-form-claimed-amount, and the audio statement in ev-audio-1 all align. Pursuant to C-05 (ev-contract-c-05), the 250.00 EUR deductible from ev-policy-coverage applies to the eligible repair amount.",
+  "letter_draft": "Subject: Notification d'acceptation et de règlement de votre sinistre n° CLM-P4-002 (Police POL-P4-002)\nClaim ID: CLM-P4-002\nLetter Type: settlement_approval\nCited Clauses: C-01, C-05\nNet Settlement: 400.00 EUR\n\nObjet : Acceptation et règlement du sinistre n° CLM-P4-002\nRéférence de police : POL-P4-002\nDate du sinistre : 07/12/2026\n\nMadame, Monsieur,\n\nNous avons le plaisir de vous informer que l'instruction de votre dossier de sinistre n° CLM-P4-002, relatif à la collision survenue le 7 décembre 2026 et rattaché à votre contrat n° POL-P4-002, est désormais terminée.\n\nConformément à la clause C-01 (« Dommages par collision ») de votre contrat d'assurance, la garantie est acquise, l'événement s'étant produit pendant la période de validité de la police et les dommages constatés sur le pare-chocs arrière étant pleinement cohérents avec les circonstances déclarées.\n\nVoici le détail vérifié de votre indemnisation :\n- Montant vérifié du devis de réparation : 650,00 EUR\n- Franchise contractuelle applicable (clause C-05 « Franchise ») : 250,00 EUR\n- Montant net de l'indemnité à verser : 400,00 EUR\n\nEn application de la clause C-05, la franchise de 250,00 EUR prévue à votre contrat a été déduite du montant éligible des réparations (650,00 EUR), portant ainsi votre règlement net à 400,00 EUR.\n\nProchaines étapes :\n1. Paiement par virement bancaire : Le versement de la somme de 400,00 EUR sera effectué par virement bancaire sur le compte enregistré à votre dossier sous un délai de 3 à 5 jours ouvrés.\n2. Autorisation de réparation : Vous disposez dès à présent de l'accord de prise en charge vous permettant de procéder aux réparations auprès de votre réparateur. Le règlement de la franchise (250,00 EUR) reste directement à votre charge auprès du garage lors de la restitution du véhicule, le cas échéant.\n\nPour toute question concernant ce règlement ou le suivi des réparations, notre service client reste à votre entière disposition en rappelant la référence CLM-P4-002.\n\nNous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\nLe Service Indemnisation\nVeriClaim\n"
+}

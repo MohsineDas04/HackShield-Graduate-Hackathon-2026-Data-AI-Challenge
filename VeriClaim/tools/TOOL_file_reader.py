@@ -191,3 +191,19 @@ def encode_audio_input(audio_path: str | Path) -> tuple[str, str]:
 
     b64 = base64.b64encode(path.read_bytes()).decode("utf-8")
     return b64, AUDIO_FORMATS[ext]
+
+
+def write_json_file(file_path: str | Path, payload: Any) -> Path:
+    """Write a JSON-serializable payload to disk safely, creating parent directories."""
+    path = Path(file_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
+def write_text_file(file_path: str | Path, content: str) -> Path:
+    """Write a UTF-8 text file safely, creating parent directories."""
+    path = Path(file_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return path

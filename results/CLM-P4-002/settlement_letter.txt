@@ -1,0 +1,33 @@
+Subject: Notification d'acceptation et de règlement de votre sinistre n° CLM-P4-002 (Police POL-P4-002)
+Claim ID: CLM-P4-002
+Letter Type: settlement_approval
+Cited Clauses: C-01, C-05
+Net Settlement: 400.00 EUR
+
+Objet : Acceptation et règlement du sinistre n° CLM-P4-002
+Référence de police : POL-P4-002
+Date du sinistre : 07/12/2026
+
+Madame, Monsieur,
+
+Nous avons le plaisir de vous informer que l'instruction de votre dossier de sinistre n° CLM-P4-002, relatif à la collision survenue le 7 décembre 2026 et rattaché à votre contrat n° POL-P4-002, est désormais terminée.
+
+Conformément à la clause C-01 (« Dommages par collision ») de votre contrat d'assurance, la garantie est acquise, l'événement s'étant produit pendant la période de validité de la police et les dommages constatés sur le pare-chocs arrière étant pleinement cohérents avec les circonstances déclarées.
+
+Voici le détail vérifié de votre indemnisation :
+- Montant vérifié du devis de réparation : 650,00 EUR
+- Franchise contractuelle applicable (clause C-05 « Franchise ») : 250,00 EUR
+- Montant net de l'indemnité à verser : 400,00 EUR
+
+En application de la clause C-05, la franchise de 250,00 EUR prévue à votre contrat a été déduite du montant éligible des réparations (650,00 EUR), portant ainsi votre règlement net à 400,00 EUR.
+
+Prochaines étapes :
+1. Paiement par virement bancaire : Le versement de la somme de 400,00 EUR sera effectué par virement bancaire sur le compte enregistré à votre dossier sous un délai de 3 à 5 jours ouvrés.
+2. Autorisation de réparation : Vous disposez dès à présent de l'accord de prise en charge vous permettant de procéder aux réparations auprès de votre réparateur. Le règlement de la franchise (250,00 EUR) reste directement à votre charge auprès du garage lors de la restitution du véhicule, le cas échéant.
+
+Pour toute question concernant ce règlement ou le suivi des réparations, notre service client reste à votre entière disposition en rappelant la référence CLM-P4-002.
+
+Nous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.
+
+Le Service Indemnisation
+VeriClaim

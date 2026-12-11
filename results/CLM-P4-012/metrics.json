@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-P4-012",
+  "domain": "auto",
+  "duration_seconds": 22.913,
+  "attachments_count": 3,
+  "evidence_count": 9,
+  "verified_clauses_count": 2,
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "eligible_amount_eur": 0.0,
+  "fraud_score": 1.0,
+  "consistency_status": "inconsistent",
+  "citation_count": 11,
+  "all_citations_verified": true,
+  "evidence_store_validated": true,
+  "letter_type": "pending_review",
+  "letter_verified": true
+}

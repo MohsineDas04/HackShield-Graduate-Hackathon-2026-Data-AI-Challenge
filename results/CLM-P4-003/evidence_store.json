@@ -1,0 +1,144 @@
+{
+  "claim_id": "CLM-P4-003",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "Declared incident date is 2026-12-09.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-12-09",
+        "declared_at": "2026-12-10T08:40:00+00:00"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/description",
+      "claim": "Declared incident (glass): Highway gravel impact cracked the front windshield on the passenger side with radial glass fracture.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "glass",
+        "location": "Ring Road A86 Northbound",
+        "description": "Highway gravel impact cracked the front windshield on the passenger side with radial glass fracture."
+      }
+    },
+    {
+      "evidence_id": "ev-form-claimed-amount",
+      "source_type": "form",
+      "source_ref": "claim.json#/estimated_amount_eur",
+      "claim": "Claimant declared an estimated repair amount of 720.00 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "estimated_amount_eur": 720.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "POL-P4-003#coverage",
+      "claim": "Policy POL-P4-003 (auto-premium-glass) covers ['collision_damage', 'glass', 'glass_rider'] with deductible 300.00 EUR from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-P4-003",
+        "product": "auto-premium-glass",
+        "coverages": [
+          "collision_damage",
+          "glass",
+          "glass_rider"
+        ],
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "deductible_eur": 300.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-1",
+      "source_type": "image",
+      "source_ref": "damage-windshield-crack.jpg",
+      "claim": "A large impact point with extensive radiating spiderweb cracks is clearly visible on the passenger side of the windshield, while the surrounding hood, front bumper, and right side panels show no visible damage. Because the fracture spans a wide area beyond resin repair limits and the vehicle is equipped with upper-windshield ADAS cameras requiring recalibration upon glass replacement, the damage is rated moderate with an estimated repair cost of 650 EUR.",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "windshield",
+        "severity": "moderate",
+        "estimated_cost_eur": 650.0,
+        "visible_damage": true,
+        "image_quality": "good"
+      }
+    },
+    {
+      "evidence_id": "ev-doc-1",
+      "source_type": "pdf",
+      "source_ref": "windshield-invoice.pdf",
+      "claim": "CLEARVIEW AUTOGLASS SPECIALISTS | Document Type: Invoice | Quote Date: 2026-12-10 | Damaged Zones: windshield | Total Amount TTC: 720.00 EUR",
+      "confidence": 1.0,
+      "attributes": {
+        "doc_type": "invoice",
+        "quote_date": "2026-12-10",
+        "damaged_zones": [
+          "windshield"
+        ],
+        "amount_eur": 720.0,
+        "exclusion_keywords_found": []
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-01",
+      "source_type": "contract",
+      "source_ref": "contract#C-01",
+      "claim": "C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-01",
+        "title": "Collision damage",
+        "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-05",
+      "source_type": "contract",
+      "source_ref": "contract#C-05",
+      "claim": "C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-05",
+        "title": "Deductible",
+        "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-06",
+      "source_type": "contract",
+      "source_ref": "contract#C-06",
+      "claim": "C-06 (Glass and windshield coverage): Glass breakage (front windshield, rear glass, side windows, or glass sunroof) is covered only when `glass` is active in the policy coverages.",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-06",
+        "title": "Glass and windshield coverage",
+        "text": "Glass breakage (front windshield, rear glass, side windows, or glass sunroof) is covered only when `glass` is active in the policy coverages."
+      }
+    },
+    {
+      "evidence_id": "ev-contract-c-13",
+      "source_type": "contract",
+      "source_ref": "contract#C-13",
+      "claim": "C-13 (Glass protection rider (Avenant)): Notwithstanding Clause C-05 and Clause C-06, policies carrying the `glass_rider` endorsement waive the standard deductible on covered glass or storm-glass repairs (reducing the deductible to 0 EUR).",
+      "confidence": 1.0,
+      "attributes": {
+        "clause_id": "C-13",
+        "title": "Glass protection rider (Avenant)",
+        "text": "Notwithstanding Clause C-05 and Clause C-06, policies carrying the `glass_rider` endorsement waive the standard deductible on covered glass or storm-glass repairs (reducing the deductible to 0 EUR)."
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}

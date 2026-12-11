@@ -32,7 +32,7 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - `MODEL_specialist.py` — `ImageAnalysis`, `DocumentAnalysis` (`RepairEstimate` alias), `AudioExtraction`, `AudioCrossCheck`, `AudioAnalysis`
 - `MODEL_clause.py` — `ContractClause`, `RetrievedClause`, `PolicyChecks`, `ContractReasoningResult`
 - `MODEL_evidence_store.py` — `EvidenceStore`, `EvidenceItem`, `FraudSummary`, `FraudSignalDetail`, `FraudAnalysis`, `ConsistencyIssue`, `ConsistencySummary`, `ConsistencyAnalysis`
-- `MODEL_decision.py` — final arbitration decision output
+- `MODEL_decision.py` — `DecisionOutcome`, `ArbitratorLLMProposal`, `SettlementLetter` (arbitration verdict, guardrail proposal & formatted letter schema)
 
 ---
 
@@ -51,7 +51,7 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - Naming convention: `TOOL_<name>.py`.
 
 **Current files:**
-- `TOOL_file_reader.py` — `resolve_dossier_paths`, `read_readable_file`, `read_text_file`, `read_json_file`, `verify_attachments`, `encode_image_data_uri`, `extract_pdf_text` (`pypdf`), `render_pdf_pages_as_png_uris` (`pypdfium2`), `read_document_content`, `encode_audio_input`
+- `TOOL_file_reader.py` — `resolve_dossier_paths`, `read_readable_file`, `read_text_file`, `read_json_file`, `write_json_file`, `write_text_file`, `verify_attachments`, `encode_image_data_uri`, `extract_pdf_text` (`pypdf`), `render_pdf_pages_as_png_uris` (`pypdfium2`), `read_document_content`, `encode_audio_input`
 - `TOOL_llm.py` — `get_llm_config`, `call_llm_json` (env check + text/multimodal LiteLLM JSON call + Pydantic validation)
 - `TOOL_contract_rag.py` — `parse_contract_clauses`, `retrieve_clauses_bm25` (markdown clause chunker + local `rank_bm25` & rule-trigger retrieval)
 
@@ -78,6 +78,7 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - `MID_policy_gates.py` — `detect_declared_peril`, `is_peril_covered`, `check_coverage_date_window`, `check_exclusions`, `check_proof_sufficiency`, `detect_rule_trigger_clauses`, `verify_contract_citations`
 - `MID_fraud_rules.py` — `check_pre_incident_quote`, `check_amount_inflation`, `check_zone_contradiction`, `check_unrelated_or_stock_media`, `check_narrative_audio_conflict`, `check_repeat_claim_history`, `classify_fraud_risk_level`, `requires_fraud_review`
 - `MID_consistency_checks.py` — `check_temporal_alignment`, `check_spatial_and_severity_alignment`, `check_financial_alignment`, `check_completeness_and_media_quality`, `classify_consistency_status`, `assemble_and_validate_evidence_store`
+- `MID_arbitration_guardrails.py` — `build_blind_arbitration_context`, `validate_decision_citations`, `select_fallback_citations`, `compute_deterministic_routing`, `extract_payout_breakdown`, `calculate_eligible_amount_eur`, `infer_decision_fraud_risk`, `expected_letter_type`, `validate_settlement_letter`, `persist_run_bundle`
 
 ---
 
@@ -102,7 +103,9 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - `PHASE_3_contract_reasoning.py` — `run_contract_reasoning` (Phase 3 Step 1: BM25 contract retrieval, deterministic policy gates `C-01`..`C-05`/`C-13`, citation verification)
 - `PHASE_3_fraud_scoring.py` — `run_fraud_scoring` (Phase 3 Step 2: weighted deterministic fraud scoring aligned with `C-04` and `EvidenceStore.fraud` projection)
 - `PHASE_3_consistency_check.py` — `run_consistency_check`, `build_validated_evidence_store` (Phase 3 Step 3: global cross-modal audit, `EvidenceStore.consistency` projection, and JSON Schema validation against `evidence-store.schema.json`)
-- `ENGINE_runner.py` — `run_pipeline` (main deterministic runner + CLI entry point)
+- `PHASE_4_arbitration.py` — `run_arbitration_decision` (Phase 4 Step 1: strict blind arbitration on `EvidenceStore` + `C-*` only, 2-retry `citation_invalid` guardrail, deterministic routing & payout math -> `decision.json`)
+- `PHASE_4_letter_drafting.py` — `build_letter_claim_metadata`, `run_letter_drafting` (Phase 4 Step 2: bilingual settlement/denial/review letter drafting + payout & `C-*` consistency check)
+- `ENGINE_runner.py` — `run_pipeline` (main deterministic runner + CLI entry point + `results/<claim_id>/` bundle writer)
 
 ---
 

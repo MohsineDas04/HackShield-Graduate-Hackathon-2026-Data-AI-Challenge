@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-P4-005",
+  "domain": "auto",
+  "declared_at": "2026-12-08T15:00:00Z",
+  "incident": {
+    "date": "2026-12-07",
+    "type": "mechanical_failure",
+    "location": "Suburban arterial road",
+    "description": "Front-right tire sidewall split and rim damage during normal driving caused by aged dry-rot rubber wear and tear without external collision impact.",
+    "estimated_amount_eur": 880
+  },
+  "policy": {
+    "policy_id": "POL-P4-005",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "worn-tire-rim.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "inspection-report.pdf"
+    }
+  ]
+}

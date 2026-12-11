@@ -161,11 +161,17 @@ def check_spatial_and_severity_alignment(
             if d.attributes.get("amount_eur") is not None
         ]
     )
+    any_visible_damage = any(
+        bool(img.attributes.get("visible_damage"))
+        and str(img.attributes.get("image_quality") or "good") != "unrelated_or_stock"
+        for img in image_evidences
+    )
     for img in image_evidences:
         quality = str(img.attributes.get("image_quality") or "good")
         visible = bool(img.attributes.get("visible_damage"))
         if (
-            quality != "low_quality"
+            not any_visible_damage
+            and quality != "low_quality"
             and not visible
             and max_billed >= NON_TRIVIAL_CLAIM_EUR_THRESHOLD
         ):

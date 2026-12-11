@@ -1,0 +1,36 @@
+{
+  "claim_id": "CLM-P4-008",
+  "domain": "auto",
+  "declared_at": "2026-12-10T13:15:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "collision",
+    "location": "Shopping Mall Side Lane",
+    "description": "Deep side scrape and crease across both left doors; front view remains clear. No garage repair estimate PDF received yet.",
+    "estimated_amount_eur": 1750
+  },
+  "policy": {
+    "policy_id": "POL-P4-008",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-left-doors.jpg"
+    },
+    {
+      "type": "image",
+      "path": "overview-front-clear.jpg"
+    },
+    {
+      "type": "audio",
+      "path": "statement.mp3"
+    }
+  ]
+}

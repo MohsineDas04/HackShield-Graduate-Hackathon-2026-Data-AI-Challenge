@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-P4-009",
+  "domain": "auto",
+  "declared_at": "2026-12-10T20:05:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "collision",
+    "location": "Unlit commuter lot",
+    "description": "Front-left fender impact at night; uploaded photo suffered from severe headlight glare and blur.",
+    "estimated_amount_eur": 1150
+  },
+  "policy": {
+    "policy_id": "POL-P4-009",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-glare-blur.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "repair-estimate.pdf"
+    }
+  ]
+}

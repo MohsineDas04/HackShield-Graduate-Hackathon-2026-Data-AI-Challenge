@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-P4-011",
+  "domain": "auto",
+  "declared_at": "2026-12-09T18:00:00Z",
+  "incident": {
+    "date": "2026-12-08",
+    "type": "collision",
+    "location": "Northgate Avenue",
+    "description": "Front-left bumper and hood corner damage after minor intersection tap; claimant requests 4600 EUR repair settlement.",
+    "estimated_amount_eur": 4600
+  },
+  "policy": {
+    "policy_id": "POL-P4-011",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-rear-right-quarter.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "repair-estimate.pdf"
+    }
+  ]
+}

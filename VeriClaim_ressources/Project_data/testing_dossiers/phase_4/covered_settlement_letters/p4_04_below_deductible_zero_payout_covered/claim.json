@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-P4-004",
+  "domain": "auto",
+  "declared_at": "2026-12-10T11:30:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "collision",
+    "location": "Street curb parking bay",
+    "description": "Minor paint transfer scuff above the front-left wheel arch and bumper edge from brushing a low concrete post.",
+    "estimated_amount_eur": 240
+  },
+  "policy": {
+    "policy_id": "POL-P4-004",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 400
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-wheel-arch-scuff.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "repair-estimate.pdf"
+    }
+  ]
+}

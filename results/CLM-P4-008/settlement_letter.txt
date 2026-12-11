@@ -1,0 +1,27 @@
+Subject: Status Update: Claim CLM-P4-008 Pending Review — Additional Documentation Required
+Claim ID: CLM-P4-008
+Letter Type: pending_review
+Cited Clauses: C-01, C-03
+Net Settlement: 0.00 EUR
+
+Dear Policyholder,
+
+Thank you for submitting your claim (Claim ID: CLM-P4-008) under Policy POL-P4-008 regarding the incident on December 9, 2026 (2026-12-09).
+
+We are writing to inform you that your claim has been placed in Pending Review status and routed to a human claims specialist for further assessment. At this stage, no payout has been issued (current authorized payout: EUR 0.00).
+
+Assessment Summary:
+- Coverage Review (Clause C-01 - Collision damage): We have verified that the incident date of 2026-12-09 falls within your active policy period, and your incident description, submitted photographs, and audio statement are consistent with the reported collision event.
+- Documentation Requirement (Clause C-03 - Evidence requirement): Under Clause C-03, a claimant must provide a description of the incident and reasonable evidence of the damage, and missing supporting documentation requires human review rather than indicating fraud. While your initial evidence has been received, a written, itemized garage repair quote or invoice has not yet been submitted.
+
+Action Required:
+To help us complete the review and determine your final settlement amount (subject to your policy deductible of EUR 300.00), please reply with or upload the following documentation:
+1. A written, itemized repair quote or invoice from a qualified repair garage detailing the parts and labor required for the collision damage.
+
+Once we receive your written repair quote or invoice, our claims specialist will promptly resume the review of Claim CLM-P4-008 and notify you of the final determination.
+
+If you have any questions or need assistance submitting your documents, please contact our claims support team and reference Claim ID CLM-P4-008.
+
+Sincerely,
+
+VeriClaim Claims Department

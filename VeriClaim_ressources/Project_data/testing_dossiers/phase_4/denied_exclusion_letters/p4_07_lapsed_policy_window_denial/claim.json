@@ -1,0 +1,32 @@
+{
+  "claim_id": "CLM-P4-007",
+  "domain": "auto",
+  "declared_at": "2026-12-03T09:45:00Z",
+  "incident": {
+    "date": "2026-11-28",
+    "type": "collision",
+    "location": "Route Departementale D904",
+    "description": "Choc avant violent contre une glissiere; capot avant, pare-chocs avant, phare avant droit et airbag conducteur declenche.",
+    "estimated_amount_eur": 4800
+  },
+  "policy": {
+    "policy_id": "POL-P4-007",
+    "product": "auto-standard",
+    "effective_from": "2026-12-01",
+    "effective_to": "2027-11-30",
+    "coverage": [
+      "collision_damage"
+    ],
+    "deductible_eur": 350
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "choc-avant-rouge.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "devis-reparation.pdf"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "claim_id": "CLM-P4-003",
+  "domain": "auto",
+  "duration_seconds": 20.41,
+  "attachments_count": 2,
+  "evidence_count": 10,
+  "verified_clauses_count": 4,
+  "decision": "covered",
+  "route": "automatic",
+  "eligible_amount_eur": 720.0,
+  "fraud_score": 0.0,
+  "consistency_status": "consistent",
+  "citation_count": 12,
+  "all_citations_verified": true,
+  "evidence_store_validated": true,
+  "letter_type": "settlement_approval",
+  "letter_verified": true
+}

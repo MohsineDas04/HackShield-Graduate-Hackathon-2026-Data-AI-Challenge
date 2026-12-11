@@ -1,0 +1,39 @@
+Subject: Notice of Claim Decision: Coverage Denial for Claim CLM-P4-006 (Policy POL-P4-006)
+Claim ID: CLM-P4-006
+Letter Type: coverage_denial
+Cited Clauses: C-08, C-01
+Net Settlement: 0.00 EUR
+
+Dear Policyholder,
+
+We are writing to inform you of the formal coverage decision regarding your claim (Claim ID: CLM-P4-006) under Policy POL-P4-006 for the incident dated 2026-12-09.
+
+Decision Summary
+After reviewing the submitted incident documentation, photographs, repair quote, and your policy terms, VeriClaim has determined that this claim is NOT COVERED. Accordingly, the approved payout amount is EUR 0.00.
+
+Reason for Denial and Policy Basis
+While our review confirmed that the reported incident occurred within the effective dates of Policy POL-P4-006, your policy coverage is limited strictly to third-party liability. Under the applicable terms of your policy:
+
+- Clause C-08 (Third-party liability only): "Policies limited to `third_party_liability` cover bodily injury or property damage caused to third parties and exclude repair costs to the policyholder's own vehicle."
+- Clause C-01 (Collision damage): "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+
+Because Policy POL-P4-006 provides only third-party liability coverage under Clause C-08, collision coverage under Clause C-01 does not apply to this claim, and repair costs for damage to your own vehicle are excluded.
+
+Claim Financial Summary
+- Verified Repair Quote: EUR 1,450.00
+- Policy Deductible: EUR 0.00
+- Effective Deductible: EUR 0.00
+- Eligible Covered Amount: EUR 0.00
+- Net Payout Amount: EUR 0.00
+
+Dispute and Appeal Instructions
+If you believe this decision was made in error or if you have additional documentation that may affect the coverage determination, you may submit a formal written appeal within 30 days of receiving this notice. Please include your Claim ID (CLM-P4-006), Policy ID (POL-P4-006), and any supporting evidence, and send your request to:
+
+VeriClaim Claims Appeals Department
+Email: appeals@vericlaim.example.com
+Phone: +1-800-555-0199 (Mon-Fri, 08:00-18:00)
+Reference: Appeal for Claim CLM-P4-006
+
+Sincerely,
+Policyholder Communications Specialist
+VeriClaim Claims Department

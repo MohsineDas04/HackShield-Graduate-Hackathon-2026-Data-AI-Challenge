@@ -1,0 +1,9 @@
+GARAGE CENTRAL REPAIR QUOTE
+Document Type: repair_quote
+Quote Date: 2026-12-03
+Claim Ref: CLM-P4-012
+Damaged Zones: front_bumper
+Parts & Operations:
+  - Front bumper replacement & grille support: 1400.00 EUR
+  - Painting & labor: 500.00 EUR
+Total Amount TTC: 1900.00 EUR

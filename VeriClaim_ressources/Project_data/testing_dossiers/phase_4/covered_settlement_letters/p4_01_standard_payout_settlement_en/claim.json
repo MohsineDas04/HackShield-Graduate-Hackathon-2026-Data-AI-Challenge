@@ -1,0 +1,33 @@
+{
+  "claim_id": "CLM-P4-001",
+  "domain": "auto",
+  "declared_at": "2026-12-09T10:15:00Z",
+  "incident": {
+    "date": "2026-12-08",
+    "type": "collision",
+    "location": "Oakwood Retail Park entrance",
+    "description": "Front-left headlight lens cracked and front bumper corner scuffed after sliding against a wet parking bollard at night.",
+    "estimated_amount_eur": 980
+  },
+  "policy": {
+    "policy_id": "POL-P4-001",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": [
+      "collision_damage",
+      "glass"
+    ],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    {
+      "type": "image",
+      "path": "damage-headlight-bumper.jpg"
+    },
+    {
+      "type": "pdf",
+      "path": "repair-estimate.pdf"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "claim_id": "CLM-P4-008",
+  "decision": "undetermined",
+  "route": "human_review",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 0.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-incident-description",
+    "ev-form-claimed-amount",
+    "ev-policy-coverage",
+    "ev-image-1",
+    "ev-image-2",
+    "ev-audio-1",
+    "ev-contract-c-01",
+    "ev-contract-c-03",
+    "C-01",
+    "C-03"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": true,
+  "explanation": "The incident date in ev-form-incident-date falls within the policy period in ev-policy-coverage, and collision damage is covered under C-01 (ev-contract-c-01) with consistent incident descriptions and audio/image evidence across ev-form-incident-description, ev-form-claimed-amount, ev-image-1, ev-image-2, and ev-audio-1, and no fraud signals detected. However, the consistency status is ambiguous because no written garage repair quote or invoice has been submitted yet (as noted in ev-form-incident-description and ev-audio-1). Under C-03 (ev-contract-c-03), missing supporting documentation does not indicate fraud and instead requires human review, resulting in an undetermined decision routed to human_review.",
+  "error_state": "needs_human_review",
+  "letter_draft": "Subject: Status Update: Claim CLM-P4-008 Pending Review — Additional Documentation Required\nClaim ID: CLM-P4-008\nLetter Type: pending_review\nCited Clauses: C-01, C-03\nNet Settlement: 0.00 EUR\n\nDear Policyholder,\n\nThank you for submitting your claim (Claim ID: CLM-P4-008) under Policy POL-P4-008 regarding the incident on December 9, 2026 (2026-12-09).\n\nWe are writing to inform you that your claim has been placed in Pending Review status and routed to a human claims specialist for further assessment. At this stage, no payout has been issued (current authorized payout: EUR 0.00).\n\nAssessment Summary:\n- Coverage Review (Clause C-01 - Collision damage): We have verified that the incident date of 2026-12-09 falls within your active policy period, and your incident description, submitted photographs, and audio statement are consistent with the reported collision event.\n- Documentation Requirement (Clause C-03 - Evidence requirement): Under Clause C-03, a claimant must provide a description of the incident and reasonable evidence of the damage, and missing supporting documentation requires human review rather than indicating fraud. While your initial evidence has been received, a written, itemized garage repair quote or invoice has not yet been submitted.\n\nAction Required:\nTo help us complete the review and determine your final settlement amount (subject to your policy deductible of EUR 300.00), please reply with or upload the following documentation:\n1. A written, itemized repair quote or invoice from a qualified repair garage detailing the parts and labor required for the collision damage.\n\nOnce we receive your written repair quote or invoice, our claims specialist will promptly resume the review of Claim CLM-P4-008 and notify you of the final determination.\n\nIf you have any questions or need assistance submitting your documents, please contact our claims support team and reference Claim ID CLM-P4-008.\n\nSincerely,\n\nVeriClaim Claims Department\n"
+}

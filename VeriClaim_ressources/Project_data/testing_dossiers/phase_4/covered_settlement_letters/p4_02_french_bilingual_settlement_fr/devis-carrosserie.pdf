@@ -1,0 +1,48 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 548 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+15 TL
+(CARROSSERIE DU RHONE - LYON) Tj
+T* (Type de document: Devis de reparation \(repair_quote\)) Tj
+T* (Date du devis: 2026-12-08) Tj
+T* (Dossier: CLM-P4-002) Tj
+T* (Zones touchees: pare-chocs arriere \(rear_bumper\)) Tj
+T* (Operations:) Tj
+T* (  - Redressage pare-chocs arriere gauche: 260.00 EUR HT) Tj
+T* (  - Peinture et vernis raccord arriere: 191.67 EUR HT) Tj
+T* (  - Main d'oeuvre \(2.0 h\): 90.00 EUR HT) Tj
+T* (Sous-total HT: 541.67 EUR) Tj
+T* (TVA 20%: 108.33 EUR) Tj
+T* (Total Amount TTC: 650.00 EUR TTC) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000839 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+909
+%%EOF
