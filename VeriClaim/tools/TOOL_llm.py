@@ -21,11 +21,11 @@ def get_llm_config() -> tuple[str, str]:
 
 
 def call_llm_json(
-    prompt: str,
+    prompt: str | list[dict],
     response_model: type[T] | None = None,
     num_retries: int = 3,
 ) -> dict | T:
-    """Send a prompt expecting JSON output and optionally validate with a Pydantic model."""
+    """Send a text or multimodal prompt expecting JSON output and optionally validate with Pydantic."""
     api_key, model_name = get_llm_config()
     messages = [{"role": "user", "content": prompt}]
 

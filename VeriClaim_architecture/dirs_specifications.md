@@ -29,7 +29,7 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - `MODEL_claim.py` — `Claim`, `Incident`, `Attachment`
 - `MODEL_policy.py` — `Policy`
 - `MODEL_classification.py` — zero-shot domain classification output
-- `MODEL_specialist.py` — `ImageAnalysis`, `RepairEstimate`, `SeverityLevel`
+- `MODEL_specialist.py` — `ImageAnalysis`, `DocumentAnalysis` (`RepairEstimate` alias), `AudioExtraction`, `AudioCrossCheck`, `AudioAnalysis`
 - `MODEL_clause.py` — contract clauses
 - `MODEL_evidence_store.py` — `EvidenceStore`, `EvidenceItem`, `FraudSummary`, `ConsistencySummary`
 - `MODEL_decision.py` — final arbitration decision output
@@ -51,8 +51,8 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - Naming convention: `TOOL_<name>.py`.
 
 **Current files:**
-- `TOOL_file_reader.py` — `resolve_dossier_paths`, `read_readable_file`, `read_text_file`, `read_json_file`, `verify_attachments`
-- `TOOL_llm.py` — `get_llm_config`, `call_llm_json` (env check + LiteLLM JSON call + optional Pydantic validation)
+- `TOOL_file_reader.py` — `resolve_dossier_paths`, `read_readable_file`, `read_text_file`, `read_json_file`, `verify_attachments`, `encode_image_data_uri`, `extract_pdf_text` (`pypdf`), `render_pdf_pages_as_png_uris` (`pypdfium2`), `read_document_content`, `encode_audio_input`
+- `TOOL_llm.py` — `get_llm_config`, `call_llm_json` (env check + text/multimodal LiteLLM JSON call + Pydantic validation)
 
 ---
 
@@ -73,6 +73,7 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 
 **Current files:**
 - `MID_dossier_validator.py` — `link_claim_policy` (inline or `policies.json` lookup), `validate_and_load_dossier` (schema + required fields + attachment checks)
+- `MID_evidence_builder.py` — `get_image_attachments`, `get_document_attachments`, `get_audio_attachments`, `detect_exclusion_keywords`, `cross_check_audio_claims`, `build_image_evidence`, `build_document_evidence`, `build_audio_evidence` (`ev-image-*`, `ev-doc-*`, `ev-audio-*`)
 
 ---
 
@@ -91,6 +92,9 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 
 **Current files:**
 - `PHASE_1_ingestion_classification.py` — `classify_domain`, `run_phase_1` (Phase 1: file/schema validation, policy link, attachment checks, zero-shot domain classification, domain mismatch flag)
+- `PHASE_2_image_analysis.py` — `analyze_single_image`, `run_image_analysis` (Phase 2 Step 1: objective per-image analysis without claim/quote leakage -> `ev-image-*` items)
+- `PHASE_2_pdf_extraction.py` — `analyze_single_document`, `run_document_analysis` (Phase 2 Step 2: `pypdf` / `.txt` text extraction + scanned-PDF PNG fallback -> `ev-doc-*` items)
+- `PHASE_2_audio_analysis.py` — `extract_audio_claims`, `analyze_single_audio`, `run_audio_analysis` (Phase 2 Step 3: `input_audio` EN/FR transcription + Python cross-check vs form/docs/images -> `ev-audio-*` items)
 - `ENGINE_runner.py` — `run_pipeline` (main deterministic runner + CLI entry point)
 
 ---

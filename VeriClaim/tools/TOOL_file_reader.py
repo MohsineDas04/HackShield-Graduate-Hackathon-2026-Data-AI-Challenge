@@ -1,8 +1,26 @@
+import base64
+import io
 import json
 import os
 from pathlib import Path
 from typing import Any
+import pypdf
+import pypdfium2
+import resvg_py
 from VeriClaim.models.MODEL_claim import Attachment
+
+IMAGE_MIME_TYPES = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+}
+
+AUDIO_FORMATS = {
+    ".wav": "wav",
+    ".mp3": "mp3",
+    ".m4a": "m4a",
+    ".ogg": "ogg",
+}
 
 
 def resolve_dossier_paths(input_path: str | Path) -> tuple[Path, Path]:
@@ -86,3 +104,90 @@ def verify_attachments(
         verified_paths.append(read_readable_file(resolved))
 
     return verified_paths
+
+
+def encode_image_data_uri(image_path: str | Path) -> str:
+    """Validate an image (.jpg, .jpeg, .png, .svg) and return a base64 data URI.
+
+    SVG files are rasterized to PNG in memory before base64 encoding.
+    """
+    path = read_readable_file(image_path)
+    ext = path.suffix.lower()
+
+    if ext == ".svg":
+        svg_text = read_text_file(path)
+        try:
+            raw_bytes = resvg_py.svg_to_bytes(svg_text)
+        except Exception as e:
+            raise ValueError(f"low_quality: failed to rasterize SVG '{path}': {e}") from e
+        mime = "image/png"
+    elif ext in IMAGE_MIME_TYPES:
+        raw_bytes = path.read_bytes()
+        mime = IMAGE_MIME_TYPES[ext]
+    else:
+        raise ValueError(f"invalid_input: unsupported image extension '{ext}' for '{path}'")
+
+    b64 = base64.b64encode(raw_bytes).decode("utf-8")
+    return f"data:{mime};base64,{b64}"
+
+
+def extract_pdf_text(pdf_path: str | Path) -> str:
+    """Extract raw text deterministically from all pages of a PDF using pypdf."""
+    path = read_readable_file(pdf_path)
+    try:
+        reader = pypdf.PdfReader(str(path))
+        pages_text = [(page.extract_text() or "").strip() for page in reader.pages]
+    except Exception as e:
+        raise ValueError(f"low_quality: failed to read PDF '{path}': {e}") from e
+
+    return "\n\n".join(text for text in pages_text if text).strip()
+
+
+def render_pdf_pages_as_png_uris(
+    pdf_path: str | Path, max_pages: int = 5
+) -> list[str]:
+    """Render PDF pages into in-memory PNG base64 data URIs (scanned PDF fallback)."""
+    path = read_readable_file(pdf_path)
+    try:
+        doc = pypdfium2.PdfDocument(str(path))
+        uris: list[str] = []
+        for idx in range(min(len(doc), max_pages)):
+            bitmap = doc[idx].render(scale=2)
+            buf = io.BytesIO()
+            bitmap.to_pil().save(buf, format="PNG")
+            b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+            uris.append(f"data:image/png;base64,{b64}")
+    except Exception as e:
+        raise ValueError(f"low_quality: failed to render PDF '{path}': {e}") from e
+
+    if not uris:
+        raise ValueError(f"low_quality: PDF '{path}' contains zero renderable pages")
+    return uris
+
+
+def read_document_content(doc_path: str | Path) -> tuple[str, str | list[str]]:
+    """Read a .txt or .pdf document, returning ('text', str) or ('images', list[data_uri])."""
+    path = read_readable_file(doc_path)
+    ext = path.suffix.lower()
+
+    if ext == ".txt":
+        return "text", read_text_file(path)
+
+    if ext == ".pdf":
+        text = extract_pdf_text(path)
+        if text:
+            return "text", text
+        return "images", render_pdf_pages_as_png_uris(path)
+
+    raise ValueError(f"invalid_input: unsupported document extension '{ext}' for '{path}'")
+
+
+def encode_audio_input(audio_path: str | Path) -> tuple[str, str]:
+    """Validate an audio file (.wav, .mp3, .m4a, .ogg) and return (base64_data, format)."""
+    path = read_readable_file(audio_path)
+    ext = path.suffix.lower()
+    if ext not in AUDIO_FORMATS:
+        raise ValueError(f"invalid_input: unsupported audio extension '{ext}' for '{path}'")
+
+    b64 = base64.b64encode(path.read_bytes()).decode("utf-8")
+    return b64, AUDIO_FORMATS[ext]
