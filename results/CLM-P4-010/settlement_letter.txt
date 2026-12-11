@@ -1,25 +1,25 @@
-Subject: Claim Status Update: Pending Senior Adjuster Review - Claim CLM-P4-010 (Policy POL-P4-010)
+Subject: Status Update: Claim CLM-P4-010 Pending Senior Adjuster Review (Policy POL-P4-010)
 Claim ID: CLM-P4-010
 Letter Type: pending_review
-Cited Clauses: C-01, C-05, C-11
+Cited Clauses: C-01, C-11
 Net Settlement: 0.00 EUR
 
 Dear Policyholder,
 
-Thank you for submitting your claim (Claim ID: CLM-P4-010) under Policy POL-P4-010 regarding the collision incident on 2026-12-08.
+Thank you for submitting your claim regarding the incident on December 8, 2026, under Policy POL-P4-010 (Claim Reference: CLM-P4-010).
 
-We are writing to inform you that your claim is currently pending review and no settlement payout has been issued at this time (0.00 EUR).
+We have completed our initial assessment of your claim submission, including your incident report, repair estimate of 18,900.00 EUR, damage photographs, and audio statement. We are pleased to confirm that the incident falls within your active policy period and that the reported collision and glass damage aligns with the covered event criteria under Clause C-01 (Collision damage), with all submitted evidence found to be consistent.
 
-Preliminary Assessment Summary:
-- Coverage Verification (Clause C-01 - Collision damage): Your reported incident falls within your active policy coverage period (2026-01-01 to 2026-12-31), and the submitted repair quote, photographic evidence, and audio statement are consistent with the declared event.
-- Policy Deductible (Clause C-05 - Deductible): Should your claim be accepted upon final determination, your policy deductible of 500.00 EUR will be subtracted from the eligible repair amount.
-- Mandatory Escalation (Clause C-11 - High-value and total-loss escalation): Your repair quote is estimated at 18,900.00 EUR and involves severe structural damage. Under Clause C-11, any claim with an estimated repair amount exceeding 15,000.00 EUR or involving severe structural total-loss damage requires mandatory review by a senior human claims adjuster before settlement, even when all submitted evidence is consistent.
+However, your claim status is currently Undetermined and has been routed for mandatory human review by a senior claims adjuster. Under Clause C-11 (High-value and total-loss escalation), any claim with an estimated repair amount exceeding 15,000.00 EUR or involving severe structural damage requires a dedicated adjuster review prior to settlement authorization, even when all submitted evidence is consistent. As your estimated repair amount is 18,900.00 EUR and involves severe structural damage, no settlement payout has been issued at this stage (current authorized payout: 0.00 EUR; applicable policy deductible: 500.00 EUR).
 
-Next Steps:
-Your file has been escalated to a senior claims adjuster for comprehensive review. No further action is required from you at this moment unless our adjuster contacts you to request additional documentation or arrange an inspection. We appreciate your patience while we complete this mandatory review and will notify you promptly once a final coverage and settlement decision is reached.
+What Happens Next:
+- A senior claims adjuster has been assigned to review your repair estimate and structural damage documentation.
+- No additional action is required from you at this moment; however, please ensure you remain available in case our adjuster needs to schedule a physical vehicle inspection or request supplemental repair documentation.
+- You will receive a follow-up update with our formal coverage and settlement determination as soon as the senior adjuster review is complete.
 
-If you have any questions in the meantime, please reply with your Claim ID (CLM-P4-010) and Policy ID (POL-P4-010) for faster assistance.
+If you have any questions or additional documentation you wish to share in the meantime, please reply with your Claim ID (CLM-P4-010) in the subject line or contact our claims support team.
 
 Sincerely,
+
 Policyholder Communications Specialist
 VeriClaim Claims Department

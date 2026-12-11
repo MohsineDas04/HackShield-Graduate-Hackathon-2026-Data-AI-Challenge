@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getJobStatus } from "@/lib/api";
+import { upsertLocalEntry } from "@/lib/historyStore";
 import type { JobStatusResponse, PipelineStage } from "@/lib/types";
 import { AmbientEffects } from "./AmbientEffects";
 import { PartnerHeader } from "./PartnerHeader";
@@ -71,6 +72,28 @@ export function WaitingView({ jobId }: WaitingViewProps) {
         setPollError(null);
 
         if (status.status === "completed") {
+          const dec = status.result?.phase_4?.decision;
+          const es = status.result?.phase_3?.evidence_store;
+          upsertLocalEntry({
+            id: `job-${jobId}`,
+            jobId,
+            claimId: status.claim_id,
+            status: "completed",
+            decision: dec?.decision ?? (status.result?.phase_1?.domain_mismatch ? "domain_mismatch" : null),
+            route: dec?.route ?? null,
+            eligibleAmountEur: dec?.eligible_amount_eur ?? null,
+            fraudScore: dec?.fraud_score ?? null,
+            consistencyStatus: es?.consistency?.status ?? null,
+            letterType: status.result?.phase_4?.letter?.letter_type ?? null,
+            citationCount: dec?.citations?.length ?? null,
+            files: status.files.map((f) => ({
+              name: f.filename,
+              relativePath: f.relative_path,
+              sizeBytes: f.size_bytes,
+              kind: f.kind,
+            })),
+            resultPath: `/results/${encodeURIComponent(jobId)}`,
+          });
           timer = setTimeout(() => {
             if (active) {
               router.replace(`/results/${encodeURIComponent(jobId)}`);
@@ -79,6 +102,13 @@ export function WaitingView({ jobId }: WaitingViewProps) {
           return;
         }
         if (status.status === "failed") {
+          upsertLocalEntry({
+            id: `job-${jobId}`,
+            jobId,
+            status: "failed",
+            errorState: status.error_state,
+            resultPath: `/waiting/${encodeURIComponent(jobId)}`,
+          });
           return;
         }
       } catch (err) {

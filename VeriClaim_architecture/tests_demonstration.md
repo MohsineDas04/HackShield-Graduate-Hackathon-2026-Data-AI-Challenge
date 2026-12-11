@@ -165,17 +165,16 @@ Phase 4 tests the Blind Arbitrator (reading validated `EvidenceStore` + verified
 ## Quick Run Commands
 
 ```bash
+# Start full stack (FastAPI :8000 + Next.js :3000 with Upload & /dashboard)
+make dev
+
 # Single dossier end-to-end (Phases 1–4 -> results/<claim_id>/)
-uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
+make run DOSSIER=VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
 
-# Full Phase 1 suite (19/19 OK)
-uv run python VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py
-
-# Full Phase 3 stress suite (15/15 OK)
-uv run python VeriClaim_implementation/TESTS/thirdphaseEvidence_TEST.py
-
-# Full Phase 4 stress suite (16/16 OK)
-uv run python VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py
+# Full Phase 1, Phase 3 & Phase 4 automated stress suites
+make test-p1
+make test-p3
+make test-p4
 ```
 
 ---

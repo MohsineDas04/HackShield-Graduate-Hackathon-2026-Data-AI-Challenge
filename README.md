@@ -18,7 +18,7 @@ The repository is organized into **four top-level directories**, separating the 
 │   ├── middleware/                             # Validation, linking & rules (MID_dossier_validator, MID_evidence_builder, MID_policy_gates, MID_fraud_rules, MID_consistency_checks, MID_arbitration_guardrails)
 │   ├── engine/                                 # Pipeline phases 1–4 & main runner (PHASE_1_*, PHASE_2_*, PHASE_3_*, PHASE_4_*, ENGINE_runner)
 │   ├── backend/                                # FastAPI REST server, upload/job manager & Uvicorn launcher (app, job_manager, schemas, run_server)
-│   └── frontend/                               # Next.js + TailwindCSS web app (Upload -> 4-step Waiting -> Clean Results & Report Download)
+│   └── frontend/                               # Next.js + TailwindCSS web app (Upload -> 4-step Waiting -> Clean Results & localStorage Dashboard)
 ├── VeriClaim_architecture/                     # Architecture specs, data analysis & test docs
 │   ├── data_demonstartion.md                   # Detailed breakdown of starter datasets, schemas & edge cases
 │   ├── dirs_specifications.md                  # Folder specs & dependency rules inside VeriClaim/
@@ -59,6 +59,7 @@ The repository is organized into **four top-level directories**, separating the 
 │       └── SUBMISSION.md
 ├── .env.example                                # Environment variable template (LLM, Supabase, Langfuse)
 ├── .gitignore
+├── Makefile                                    # One-command runner for install, full-stack dev, builds, tests & graphify
 └── pyproject.toml                              # Python >=3.10 dependencies & project config
 ```
 
@@ -135,25 +136,28 @@ flowchart TD
    - `SUPABASE_URL`, `SUPABASE_ANON_KEY` — *(optional)* persistence
    - `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` — *(optional)* LLMOps tracing
 
-4. **Run the engine or full test suites:**
+4. **Run everything with `Makefile` (recommended) or direct commands:**
    ```bash
-   # Single dossier through the full pipeline (Phases 1–4 -> results/<claim_id>/)
-   uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
+   # See all available targets
+   make help
 
-   # Full Phase 1 suite (8 healthy + 8 corrupted dossiers + edge cases)
-   uv run python VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py
+   # Install both Python (uv) and Next.js (npm) dependencies
+   make install
 
-   # Full Phase 3 suite (12 policy/fraud/consistency dossiers + schema/citation guards)
-   uv run python VeriClaim_implementation/TESTS/thirdphaseEvidence_TEST.py
+   # Start FastAPI (:8000) + Next.js (:3000) together (Upload at /, Dashboard at /dashboard)
+   make dev
 
-   # Full Phase 4 suite (12 arbitration/payout/letter dossiers + retry/guardrail checks)
-   uv run python VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py
+   # Or start backend & frontend separately
+   make backend
+   make frontend
 
-   # Start the FastAPI backend server (http://localhost:8000, docs at /docs)
-   uv run python -m VeriClaim.backend.run_server
+   # Run a single dossier through the CLI pipeline (writes results/<claim_id>/)
+   make run DOSSIER=VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
 
-   # Start the Next.js + TailwindCSS frontend (http://localhost:3000)
-   cd VeriClaim/frontend && npm install && npm run dev
+   # Run Phase 1, 3 & 4 automated stress suites
+   make test-p1
+   make test-p3
+   make test-p4
    ```
 
 ---
@@ -176,7 +180,8 @@ flowchart TD
 | Phase 4 Step 2: Settlement / Review Letter Drafting | [`PHASE_4_letter_drafting.py`](VeriClaim/engine/PHASE_4_letter_drafting.py) | Done | Bilingual policyholder letter synchronized with verdict/payout & run bundle persistence |
 | Phase 4 Test Dossiers & Suite | [`fourthphaseDecision_TEST.py`](VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py) | Done (16/16 OK) | 12 dossiers across 4 tiers + 4 guardrail/retry checks + `results/<claim_id>/` bundle verification ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
 | FastAPI Backend API Server | [`VeriClaim/backend/`](VeriClaim/backend/app.py) | Done | Upload/sample async jobs, live phase polling, media file serving, `results/` runs & human review endpoints |
-| Next.js + TailwindCSS Frontend | [`VeriClaim/frontend/`](VeriClaim/frontend/src/app/page.tsx) | Done | Dual folder/file upload, 4-step waiting tracker, clean results page with image lightbox, proofs & report download |
+| Next.js + TailwindCSS Frontend & Dashboard | [`VeriClaim/frontend/`](VeriClaim/frontend/src/app/page.tsx) | Done | Dual folder/file upload, 4-step waiting tracker, clean results page with image lightbox & report download, plus `localStorage` Dashboard (`/dashboard`) |
+| Project Makefile | [`Makefile`](Makefile) | Done | Unified targets (`make install`, `make dev`, `make backend`, `make frontend`, `make run`, `make test-p1..p4`, `make build`, `make graph`) |
 
 ---
 

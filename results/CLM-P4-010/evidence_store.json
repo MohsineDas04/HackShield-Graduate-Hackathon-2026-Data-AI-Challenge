@@ -57,12 +57,12 @@
       "evidence_id": "ev-image-1",
       "source_type": "image",
       "source_ref": "damage-catastrophic-suv.jpg",
-      "claim": "Severe front-left collision damage: the front bumper, grille, and left headlight are sheared away exposing the radiator, wiring, and crash rail; the hood and left front fender are heavily crumpled; the left front door is deeply dented with a missing mirror and shattered glass; the windshield is extensively cracked; the left A-pillar/roof rail is buckled; and side curtain airbags have deployed. Extensive structural, bodywork, glass, and airbag replacement costs easily reach around 11,500 EUR.",
+      "claim": "Severe front-left collision damage with the left half of the front bumper torn off, broken grille, missing left headlight, exposed radiator and frame rail, heavily crumpled hood, crushed left fender and left front door, shattered windshield and driver door glass, and deployed side curtain airbags. Extensive bodywork, structural/suspension repair, glazing, and airbag replacement justify a high repair cost estimate.",
       "confidence": 0.95,
       "attributes": {
         "zone": "front_bumper",
         "severity": "severe",
-        "estimated_cost_eur": 11500.0,
+        "estimated_cost_eur": 9500.0,
         "visible_damage": true,
         "image_quality": "good"
       }
@@ -71,7 +71,7 @@
       "evidence_id": "ev-doc-1",
       "source_type": "pdf",
       "source_ref": "repair-estimate.pdf",
-      "claim": "SUBARU REGIONAL COLLISION & FRAME CENTER | Document Type: Repair Quote | Quote Date: 2026-12-09 | Damaged Zones: front_bumper, hood, left_side, windshield, underbody_mechanical | Total Amount TTC: 18900.00 EUR",
+      "claim": "SUBARU REGIONAL COLLISION & FRAME CENTER; Document Type: Repair Quote; Quote Date: 2026-12-09; Total Amount TTC: 18900.00 EUR",
       "confidence": 1.0,
       "attributes": {
         "doc_type": "repair_quote",

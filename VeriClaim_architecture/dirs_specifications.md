@@ -126,11 +126,12 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 **Purpose:** Next.js (App Router) + TypeScript + TailwindCSS web interface connected directly to `VeriClaim/backend/`.
 
 **Current structure:**
-- `src/lib/types.ts` & `src/lib/api.ts` — typed API client & downloadable report builder
+- `src/lib/types.ts`, `src/lib/api.ts` & `src/lib/historyStore.ts` — typed API client, downloadable report builder & `localStorage` dashboard store
 - `src/components/UploadWorkspace.tsx` — dual upload flow (`Full folder` auto-submitting directly to waiting vs `File by file` staging list with `Add more files` + `Submit & Analyze`) plus sample dossier & recent results drawers
 - `src/components/WaitingView.tsx` — 4-step live pipeline progress screen (`Validation` -> `Analyzation` -> `Arbitration` -> `Preparing results`) synced with `/api/jobs/{jobId}`
 - `src/components/ResultsView.tsx` — clean results report page with `Download report`, written decision, image gallery + Prev/Next lightbox navigation, grounded `ev-*` proofs, cited `C-*` clauses, policyholder letter preview, and adjuster review form
-- `src/app/` — `/`, `/waiting/[jobId]`, `/results/[jobId]`, `/results/run/[claimId]`
+- `src/components/DashboardView.tsx` — `localStorage`-backed dossier dashboard (`/dashboard`) tracking all uploaded folders, shared files, outcomes, payouts, and saved backend runs
+- `src/app/` — `/`, `/dashboard`, `/waiting/[jobId]`, `/results/[jobId]`, `/results/run/[claimId]`
 
 ---
 

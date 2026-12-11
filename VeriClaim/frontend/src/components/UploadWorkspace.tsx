@@ -9,6 +9,7 @@ import {
   listSavedRuns,
   uploadDossierFiles,
 } from "@/lib/api";
+import { inferFileKind, upsertLocalEntry } from "@/lib/historyStore";
 import type { DossierSampleInfo, RunBundleSummary } from "@/lib/types";
 import { AmbientEffects } from "./AmbientEffects";
 import { PartnerHeader } from "./PartnerHeader";
@@ -127,12 +128,34 @@ export function UploadWorkspace() {
   }, []);
 
   const submitEntries = useCallback(
-    async (entries: Array<{ file: File; relativePath: string }>) => {
+    async (
+      entries: Array<{ file: File; relativePath: string }>,
+      uploadMode: "folder" | "files",
+    ) => {
       if (entries.length === 0) return;
       setSubmitting(true);
       setError(null);
       try {
         const job = await uploadDossierFiles(entries);
+        const firstPath = entries[0]?.relativePath || "";
+        const folderName =
+          firstPath.includes("/") && uploadMode === "folder"
+            ? firstPath.split("/")[0]
+            : `Upload (${entries.length} file${entries.length === 1 ? "" : "s"})`;
+        upsertLocalEntry({
+          id: `job-${job.job_id}`,
+          jobId: job.job_id,
+          folderName,
+          uploadMode,
+          status: job.status,
+          files: entries.map((e) => ({
+            name: e.file.name,
+            relativePath: e.relativePath,
+            sizeBytes: e.file.size,
+            kind: inferFileKind(e.file.name),
+          })),
+          resultPath: `/waiting/${encodeURIComponent(job.job_id)}`,
+        });
         router.push(`/waiting/${encodeURIComponent(job.job_id)}`);
       } catch (err) {
         setError(
@@ -176,7 +199,7 @@ export function UploadWorkspace() {
     });
     e.target.value = "";
     // Full folder upload immediately moves straight to the waiting page
-    void submitEntries(entries);
+    void submitEntries(entries, "folder");
   };
 
   const handleFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -219,7 +242,7 @@ export function UploadWorkspace() {
         if (flat.length === 0) return;
         if (hasDirectory) {
           // Dropped a full folder -> immediately move to waiting
-          void submitEntries(flat);
+          void submitEntries(flat, "folder");
         } else {
           // Dropped individual file(s) -> show staged files + Add more + Submit
           setMode("files");
@@ -241,11 +264,26 @@ export function UploadWorkspace() {
     }
   };
 
-  const handleRunSample = async (dossierPath: string) => {
+  const handleRunSample = async (sample: DossierSampleInfo) => {
     setSubmitting(true);
     setError(null);
     try {
-      const job = await analyzeSampleDossier(dossierPath);
+      const job = await analyzeSampleDossier(sample.dossier_path);
+      upsertLocalEntry({
+        id: `job-${job.job_id}`,
+        jobId: job.job_id,
+        claimId: sample.claim_id,
+        folderName: sample.name,
+        uploadMode: "sample",
+        status: job.status,
+        files: job.files.map((f) => ({
+          name: f.filename,
+          relativePath: f.relative_path,
+          sizeBytes: f.size_bytes,
+          kind: f.kind,
+        })),
+        resultPath: `/waiting/${encodeURIComponent(job.job_id)}`,
+      });
       router.push(`/waiting/${encodeURIComponent(job.job_id)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to start sample run");
@@ -511,6 +549,7 @@ export function UploadWorkspace() {
                           file: s.file,
                           relativePath: s.relativePath,
                         })),
+                        "files",
                       )
                     }
                     className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-gradient-to-r from-gradient-start via-gradient-mid to-gradient-end text-light-on-primary text-sm font-medium hover:opacity-95 disabled:opacity-50 transition-opacity cursor-pointer"
@@ -539,11 +578,19 @@ export function UploadWorkspace() {
             </div>
           )}
 
-          {/* Subtle Quick Access Bar: Sample Dossiers & Recent Reports */}
-          {(featuredSamples.length > 0 || recentRuns.length > 0) && (
-            <div className="w-full pt-2 flex flex-col items-center gap-3">
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {featuredSamples.length > 0 && (
+          {/* Quick Access Bar: Dashboard, Sample Dossiers & Recent Reports */}
+          <div className="w-full pt-2 flex flex-col items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary-container/40 bg-light-surface-container-low text-xs font-medium text-light-primary hover:bg-light-primary hover:text-white transition-colors"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  dashboard
+                </span>
+                Open dashboard
+              </Link>
+              {featuredSamples.length > 0 && (
                   <button
                     type="button"
                     onClick={() =>
@@ -585,7 +632,7 @@ export function UploadWorkspace() {
                       key={s.dossier_path}
                       type="button"
                       disabled={submitting}
-                      onClick={() => void handleRunSample(s.dossier_path)}
+                      onClick={() => void handleRunSample(s)}
                       className="text-left p-3 rounded-lg border border-light-outline-variant hover:border-light-primary-container hover:bg-light-surface-container-low transition-colors flex flex-col gap-1 cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -633,7 +680,6 @@ export function UploadWorkspace() {
                 </div>
               )}
             </div>
-          )}
         </section>
       </div>
     </main>

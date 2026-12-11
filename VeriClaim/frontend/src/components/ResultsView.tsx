@@ -423,6 +423,15 @@ export function ResultsView({ mode, identifier }: ResultsViewProps) {
 
           <div className="flex items-center gap-2.5">
             <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-sm font-medium text-light-on-surface hover:bg-light-surface-container-low transition-colors"
+            >
+              <span className="material-symbols-outlined text-[18px]">
+                dashboard
+              </span>
+              Dashboard
+            </Link>
+            <Link
               href="/"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-sm font-medium text-light-on-surface hover:bg-light-surface-container-low transition-colors"
             >
