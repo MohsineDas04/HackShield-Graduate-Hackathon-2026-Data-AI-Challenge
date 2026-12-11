@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-C-004",
+  "domain": "auto",
+  "declared_at": "2026-12-10T12:00:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "location": "City street parking",
+    "description": "Corner scrape on the front-right bumper while exiting a tight street spot.",
+    "estimated_amount_eur": 720
+  },
+  "policy": {
+    "policy_id": "POL-C-004",
+    "product": "auto-standard",
+    "coverage": "collision_damage",
+    "deductible_eur": 250
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-bumper-scrape.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

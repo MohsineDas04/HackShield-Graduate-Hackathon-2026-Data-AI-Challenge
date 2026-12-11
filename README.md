@@ -2,55 +2,66 @@
 
 **VeriClaim** is an AI engineering prototype for triaging and arbitrating automotive insurance claims. Given a claim dossier (structured form data, damage photos, repair estimates/documents, and optional audio), the system extracts structured findings into a typed `EvidenceStore`, cross-checks contract clauses and fraud signals, and produces a verifiable coverage decision, risk score, and settlement draft—or routes ambiguous/high-risk cases to human review.
 
-> **Living Document Notice:** This `README.md` is the central entry point for the repository. As new modules, agents, evaluations, and docs are added, extend the relevant tables and sections below rather than duplicating detailed specs here.
+> **Living Document Notice:** This `README.md` is the central entry point for the repository. As new phases, modules, tests, and docs are added, extend the relevant tables and sections below rather than duplicating detailed specs here.
 
 ---
 
 ## 1. Codebase Architecture (4-Pillar Workspace)
 
-The repository is organized into **four top-level directories**, separating reference materials, system design, active engineering, and the core application so the codebase scales cleanly as the team iterates:
+The repository is organized into **four top-level directories**, separating the core application, system architecture docs, standalone test scripts, and hackathon reference data:
 
 ```text
 .
-├── VeriClaim/                        # Core product / runnable application package (in progress)
-├── VeriClaim_architecture/           # Architecture specs, data analysis & design docs
-│   └── data_demonstartion.md         # Detailed breakdown of all datasets, schemas & edge cases
-├── VeriClaim_implementation/         # Active development, prototypes, experiments & tests
+├── VeriClaim/                                  # Core application package (models -> tools -> middleware -> engine)
+│   ├── models/                                 # Pydantic schemas (Claim, Policy, Classification, EvidenceStore, Decision)
+│   ├── tools/                                  # Bulletproof reusable I/O & LLM wrappers (TOOL_file_reader, TOOL_llm)
+│   ├── middleware/                             # Shared validation & linking (MID_dossier_validator)
+│   └── engine/                                 # Pipeline phases & runner (PHASE_1_ingestion_classification, ENGINE_runner)
+├── VeriClaim_architecture/                     # Architecture specs, data analysis & test docs
+│   ├── data_demonstartion.md                   # Detailed breakdown of starter datasets, schemas & edge cases
+│   ├── dirs_specifications.md                  # Folder specs & dependency rules inside VeriClaim/
+│   ├── tests_demonstration.md                  # Phase-by-phase testing dossier guide (16 Phase 1 cases)
+│   └── Project-architecture.tldr               # Visual architecture diagram
+├── VeriClaim_implementation/                   # Standalone smoke & integration test scripts
 │   └── TESTS/
-│       └── ApiCall_TEST.py           # LLM API connectivity smoke test (google-genai)
-├── VeriClaim_ressources/             # Hackathon starter kit, contracts, datasets & evaluation rules
+│       ├── chatCompletion_TEST.py              # LiteLLM connectivity smoke test
+│       ├── imageAnalysis_TEST.py               # Vision model structured damage test
+│       ├── zeroshotClassifier_TEST.py          # Zero-shot classifier prototype test
+│       └── phaseingestionClassification_TEST.py# Full Phase 1 suite across all 16 healthy & corrupted dossiers
+├── VeriClaim_ressources/                       # Hackathon starter kit, contracts, datasets & evaluation rules
 │   ├── Project_contracts/
 │   │   └── evidence-store.schema.json
 │   ├── Project_requirements/
 │   │   ├── ARCHITECTURE.md
 │   │   ├── BRIEF.md
+│   │   ├── README.md                           # Original hackathon starter README
 │   │   ├── RESULTS_EXPECTATIONS.md
 │   │   └── Sinistres_Fraude_VeriClaim_Fiche_Projet_Hackathon 1 1.docx
-│   ├── Project_data/
-│   │   ├── sample-claim/             # CLM-DEMO-001 end-to-end synthetic dossier
-│   │   ├── synthetic-dataset/        # CLM-SYN-001..004 labeled test pack + policies + clauses
-│   │   ├── vehide/                   # Download instructions for Kaggle VehiDE (~13.9k photos)
-│   │   ├── COLLABORATION.md
-│   │   ├── DATASETS.md
-│   │   ├── EVALUATION.md
-│   │   ├── EVALUATOR_GUIDE.md
-│   │   └── SUBMISSION.md
-│   └── README.md                     # Original hackathon starter README
-├── .env.example                      # Environment variable template (LLM, Supabase, Langfuse)
+│   └── Project_data/
+│       ├── testing_dossiers/phase_1/           # 8 healthy + 8 corrupted standardized test dossiers
+│       ├── sample-claim/                       # CLM-DEMO-001 end-to-end synthetic dossier
+│       ├── synthetic-dataset/                  # CLM-SYN-001..004 labeled test pack + policies + clauses
+│       ├── vehide/                             # Download instructions for Kaggle VehiDE (~13.9k photos)
+│       ├── COLLABORATION.md
+│       ├── DATASETS.md
+│       ├── EVALUATION.md
+│       ├── EVALUATOR_GUIDE.md
+│       └── SUBMISSION.md
+├── .env.example                                # Environment variable template (LLM, Supabase, Langfuse)
 ├── .gitignore
-└── pyproject.toml                    # Python >=3.10 dependencies & project config
+└── pyproject.toml                              # Python >=3.10 dependencies & project config
 ```
 
 ### Purpose of Each Directory & Scaling Rules
 
 | Directory | Responsibility | What Goes Here as the Project Grows |
 | :--- | :--- | :--- |
-| **`VeriClaim/`** | **Production / Core App Boundary** | Finalized application entry points, API/UI servers, packaged modules, and deployable deliverables once components graduate from experiments. |
-| **`VeriClaim_architecture/`** | **Design & Analysis Hub** | System diagrams, data breakdowns, ADR/design decisions, schema mappings, latency/cost analyses, and evaluation protocols. |
-| **`VeriClaim_implementation/`** | **Active Code & Testing** | Feature subdirectories (e.g., `ingestion/`, `specialists/`, `rag/`, `arbitrator/`, `fraud/`, `evals/`, `TESTS/`). Keep each concern decoupled behind typed contracts. |
-| **`VeriClaim_ressources/`** | **Immutable Reference & Data** | Official hackathon requirements, JSON contracts, evaluation rubrics, synthetic datasets, and external dataset download instructions (do not mix source code here). |
+| **`VeriClaim/`** | **Core Application (`models` <-- `tools` <-- `middleware` <-- `engine`)** | All production Python modules following [`dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md): `MODEL_*.py`, `TOOL_*.py`, `MID_*.py`, `PHASE_*.py`, and `ENGINE_runner.py`. |
+| **`VeriClaim_architecture/`** | **Design, Data & Test Specs** | Architecture diagrams, directory specs, data breakdowns, and phase test catalogs (`tests_demonstration.md`). |
+| **`VeriClaim_implementation/`** | **Test Scripts & Prototypes** | `<feature>_TEST.py` validation scripts and integration test suites under `TESTS/`. |
+| **`VeriClaim_ressources/`** | **Reference Kit & Test Data** | Official hackathon requirements, JSON contracts, evaluation rubrics, synthetic datasets, and phase-grouped `testing_dossiers/`. |
 
-> **Scalability Convention:** Every new capability added under `VeriClaim_implementation/` (or promoted to `VeriClaim/`) should be self-contained, communicate strictly via Pydantic/JSON schemas derived from [`evidence-store.schema.json`](VeriClaim_ressources/Project_contracts/evidence-store.schema.json), and ship with matching tests in `VeriClaim_implementation/TESTS/`.
+> **Scalability Convention:** Keep `VeriClaim/` strictly layered (`models/` <-- `tools/` <-- `middleware/` <-- `engine/`), communicate via Pydantic models aligned with [`evidence-store.schema.json`](VeriClaim_ressources/Project_contracts/evidence-store.schema.json), and add corresponding test dossiers under `testing_dossiers/phase_<n>/`.
 
 ---
 
@@ -60,7 +71,7 @@ At runtime, VeriClaim follows a **deterministic orchestration + blind arbitrator
 
 ```mermaid
 flowchart TD
-    A["Incoming Claim Dossier (JSON + Attachments)"] --> B["Ingestion & Schema Normalization"]
+    A["Incoming Claim Dossier (JSON + Attachments)"] --> B["Phase 1: Validation, Policy Link & Zero-Shot Classification"]
     B --> C["Deterministic Orchestrator (Code, not LLM)"]
     C --> D1["Form Specialist"]
     C --> D2["Vision Specialist"]
@@ -90,11 +101,11 @@ flowchart TD
 ### Prerequisites
 - **Python `>= 3.10`**
 - [`uv`](https://docs.astral.sh/uv/) (recommended) or `pip`
-- An API key for your configured LLM provider (or a local model setup)
+- An API key for your configured LLM provider (LiteLLM compatible)
 
-### Setup
+### Setup & Run
 
-1. **Clone and switch to your working branch** (do not push directly to `main`):
+1. **Switch to your working branch** (do not push directly to `main`):
    ```bash
    git checkout -b <your-branch-name>
    ```
@@ -103,7 +114,6 @@ flowchart TD
    ```bash
    uv sync
    ```
-   *(Or create a virtual environment and install from `pyproject.toml`.)*
 
 3. **Configure environment variables:**
    ```bash
@@ -111,36 +121,42 @@ flowchart TD
    ```
    Fill in `.env` (never commit `.env` to Git):
    - `LLM_API_KEY` — API key for the LLM provider
-   - `LLM_MODEL` — Model name (defaults to `gemini-4-hydrogen` in the current smoke test)
+   - `LLM_MODEL` — LiteLLM model ID (defaults to `gemini/gemini-4-hydrogen`)
    - `SUPABASE_URL`, `SUPABASE_ANON_KEY` — *(optional)* persistence
    - `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` — *(optional)* LLMOps tracing
 
-4. **Run the API connectivity smoke test:**
+4. **Run the Phase 1 engine or full test suite:**
    ```bash
-   uv run python VeriClaim_implementation/TESTS/ApiCall_TEST.py
+   # Single dossier through the engine runner
+   uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_1/healthy_dossiers/clean_collision_healthy
+
+   # Full Phase 1 suite (8 healthy + 8 corrupted dossiers + edge cases)
+   uv run python VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py
    ```
 
 ---
 
 ## 4. Roadmap & Component Registry
 
-Use this table to track active modules as they are built and integrated:
-
-| Component | Target Location | Status | Notes |
+| Component | Location | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Data & Schema Analysis | [`VeriClaim_architecture/data_demonstartion.md`](VeriClaim_architecture/data_demonstartion.md) | Done | Covers `CLM-DEMO-001`, `CLM-SYN-001..004`, VehiDE, and schema quirks |
-| LLM API Smoke Test | [`VeriClaim_implementation/TESTS/ApiCall_TEST.py`](VeriClaim_implementation/TESTS/ApiCall_TEST.py) | Done | Verifies `google-genai` + `.env` setup |
-| Ingestion & Unified Claim Schema | `VeriClaim_implementation/` | Planned | Must normalize both `sample-claim/claim.json` and `synthetic-dataset/claims.json` |
-| Specialist Extractors (Form, Doc, Vision) | `VeriClaim_implementation/` | Planned | Emit `EvidenceStore`-compliant `ev-*` entries |
-| Contract RAG & Citation Validator | `VeriClaim_implementation/` | Planned | Grounded citations (`ev-*` + `C-01..C-05`) |
-| Fraud Aggregator & Consistency Auditor | `VeriClaim_implementation/` | Planned | Explainable signals, exclusion-first checks |
-| Blind Arbitrator & Orchestrator | `VeriClaim_implementation/` / `VeriClaim/` | Planned | End-to-end deterministic graph + error states |
-| Evaluation & Perturbation Suite | `VeriClaim_implementation/TESTS/` | Planned | Clean 4-case suite + perturbed cases + metrics |
+| Data & Schema Analysis | [`VeriClaim_architecture/data_demonstartion.md`](VeriClaim_architecture/data_demonstartion.md) | Done | Starter datasets, schemas & edge cases |
+| Directory & Layer Specs | [`VeriClaim_architecture/dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md) | Done | `models` / `tools` / `middleware` / `engine` conventions |
+| Pydantic Data Models | [`VeriClaim/models/`](VeriClaim/models/) | Done | `Claim`, `Policy`, `DomainClassification`, `EvidenceStore`, `DecisionOutcome`, `Specialist`, `Clause` |
+| Reusable File & LLM Tools | [`VeriClaim/tools/`](VeriClaim/tools/) | Done | Bulletproof file/JSON reader + LiteLLM JSON wrapper |
+| Phase 1: Ingestion & Classification | [`PHASE_1_ingestion_classification.py`](VeriClaim/engine/PHASE_1_ingestion_classification.py) | Done | File/schema checks, policy link (`MID_dossier_validator`), zero-shot domain classification |
+| Engine Runner | [`ENGINE_runner.py`](VeriClaim/engine/ENGINE_runner.py) | Done (Phase 1) | Deterministic CLI & pipeline entrypoint |
+| Phase 1 Test Dossiers & Suite | [`phaseingestionClassification_TEST.py`](VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py) | Done (19/19 OK) | 8 healthy + 8 corrupted dossiers + extra edge cases ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
+| Phase 2: Specialist Extractors (Form, Image, PDF) | `VeriClaim/engine/` | Planned | Emit `EvidenceStore`-compliant `ev-*` entries |
+| Phase 3: Contract RAG, Fraud & Consistency | `VeriClaim/engine/` | Planned | Grounded citations (`ev-*` + `C-01..C-05`), explainable fraud signals |
+| Phase 4: Blind Arbitrator & Output Letter | `VeriClaim/engine/` | Planned | Reads `EvidenceStore` only + `citation_invalid` gate |
 
 ---
 
 ## 5. Key Documentation Index
 
+- **Directory Specifications:** [`VeriClaim_architecture/dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md)
+- **Test Dossiers Catalog:** [`VeriClaim_architecture/tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)
 - **Data & Edge-Case Analysis:** [`VeriClaim_architecture/data_demonstartion.md`](VeriClaim_architecture/data_demonstartion.md)
 - **Project Brief & Ambition Levels:** [`VeriClaim_ressources/Project_requirements/BRIEF.md`](VeriClaim_ressources/Project_requirements/BRIEF.md)
 - **Reference Pipeline Architecture:** [`VeriClaim_ressources/Project_requirements/ARCHITECTURE.md`](VeriClaim_ressources/Project_requirements/ARCHITECTURE.md)
@@ -154,8 +170,8 @@ Use this table to track active modules as they are built and integrated:
 
 ## 6. How to Update This README as You Develop
 
-When adding a new feature, dataset, or test suite:
-1. Place files in the appropriate pillar (`VeriClaim_architecture/`, `VeriClaim_implementation/`, or `VeriClaim/`).
+When adding a new phase, module, or test suite:
+1. Place files in the appropriate layer (`VeriClaim/`, `VeriClaim_architecture/`, `VeriClaim_implementation/`, or `VeriClaim_ressources/`).
 2. Update the **Directory Tree** (Section 1) only for major new modules/subdirectories.
-3. Update the **Component Registry** (Section 4) with status and file links.
-4. Keep detailed design notes, benchmark tables, and experiments inside `VeriClaim_architecture/` and link them from Section 5.
+3. Update the **Roadmap & Component Registry** (Section 4) with status and file links.
+4. Keep detailed phase/test tables inside `VeriClaim_architecture/` and link them from Section 5.

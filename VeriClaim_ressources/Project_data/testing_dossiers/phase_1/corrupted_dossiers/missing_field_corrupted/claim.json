@@ -1,0 +1,16 @@
+{
+  "domain": "auto",
+  "incident": {
+    "location": "Street avenue 5",
+    "description": "   "
+  },
+  "policy": {
+    "policy_id": "POL-C-003",
+    "coverage": "collision_damage",
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-bumper-scrape.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

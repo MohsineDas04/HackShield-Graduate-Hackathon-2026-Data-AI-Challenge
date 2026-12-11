@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-C-007",
+  "domain": "auto",
+  "declared_at": "2026-12-10T17:00:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "location": "North boulevard parking",
+    "description": "Minor front-right bumper scrape against low curb.",
+    "estimated_amount_eur": 720
+  },
+  "policy": {
+    "policy_id": "POL-C-007",
+    "product": "auto-standard",
+    "effective_from": "2026-12-31",
+    "effective_to": "2026-01-01",
+    "coverage": "collision_damage",
+    "deductible_eur": -150
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-bumper-scrape.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

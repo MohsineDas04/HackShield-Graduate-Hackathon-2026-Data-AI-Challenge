@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-C-006",
+  "domain": "auto",
+  "declared_at": "2026-12-10T15:30:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "location": "Downtown curbside spot",
+    "description": "Bumper corner scrape during parallel parking.",
+    "estimated_amount_eur": 720
+  },
+  "policy_id": "POL-MISSING-999",
+  "attachments": [
+    { "type": "image", "path": "damage-bumper-scrape.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

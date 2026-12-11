@@ -1,0 +1,21 @@
+{
+  "claim_id": "CLM-C-005",
+  "domain": "auto",
+  "declared_at": "2026-12-10T14:00:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "location": "Public garage B2",
+    "description": "Front-right bumper scrape against concrete column.",
+    "estimated_amount_eur": 720
+  },
+  "policy": {
+    "policy_id": "POL-C-005",
+    "product": "auto-standard",
+    "coverage": "collision_damage",
+    "deductible_eur": 250
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-corrupted.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

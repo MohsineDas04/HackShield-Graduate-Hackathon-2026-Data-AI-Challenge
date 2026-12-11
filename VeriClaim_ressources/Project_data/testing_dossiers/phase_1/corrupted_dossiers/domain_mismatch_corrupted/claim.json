@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-MOCK-007",
+  "domain": "auto",
+  "declared_at": "2026-12-11T09:00:00Z",
+  "incident": {
+    "date": "2026-12-10",
+    "location": "Apartment 4B - Kitchen",
+    "description": "Burst pipe under the kitchen sink causing a continuous water leak onto the under-sink cabinet and kitchen floor tiles.",
+    "estimated_amount_eur": 950
+  },
+  "policy": {
+    "policy_id": "POL-MOCK-007",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": "collision_damage",
+    "deductible_eur": 250
+  },
+  "attachments": [
+    { "type": "image", "path": "kitchen-sink-leak.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

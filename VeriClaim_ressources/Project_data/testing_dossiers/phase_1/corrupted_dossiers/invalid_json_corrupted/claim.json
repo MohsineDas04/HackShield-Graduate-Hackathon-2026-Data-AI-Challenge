@@ -1,0 +1,12 @@
+{
+  "claim_id": "CLM-C-002",
+  "domain": "auto",
+  "incident": {
+    "date": "2026-12-09",
+    "description": "Front-right bumper scrape while parallel parking,
+  },
+  "policy": {
+    "policy_id": "POL-C-002",
+    "coverage": "collision_damage",
+    "deductible_eur": 250
+  }

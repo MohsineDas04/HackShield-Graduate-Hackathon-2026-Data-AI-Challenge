@@ -1,0 +1,103 @@
+# `VeriClaim/` Directory Specifications
+
+Simple guide for what goes where inside `VeriClaim/`. Keep it KISS: small files, clear roles, no duplicate logic.
+
+---
+
+## Dependency Order (No Circular Imports)
+
+```text
+models/  <--  tools/  <--  middleware/  <--  engine/
+```
+
+- `models/` imports nothing from the other folders.
+- `tools/` can use `models/`.
+- `middleware/` can use `models/` and `tools/`.
+- `engine/` orchestrates everything using `models/`, `tools/`, and `middleware/`.
+
+---
+
+## 1. `VeriClaim/models/`
+
+**Purpose:** Single source of truth for all data structures, schemas, and contracts (Pydantic `BaseModel`s).
+
+**Rules:**
+- Pure data definitions and lightweight field/model validators only — no file I/O, no API calls, no business orchestration.
+- Naming convention: `MODEL_<name>.py`.
+
+**Current files:**
+- `MODEL_claim.py` — `Claim`, `Incident`, `Attachment`
+- `MODEL_policy.py` — `Policy`
+- `MODEL_classification.py` — zero-shot domain classification output
+- `MODEL_specialist.py` — `ImageAnalysis`, `RepairEstimate`, `SeverityLevel`
+- `MODEL_clause.py` — contract clauses
+- `MODEL_evidence_store.py` — `EvidenceStore`, `EvidenceItem`, `FraudSummary`, `ConsistencySummary`
+- `MODEL_decision.py` — final arbitration decision output
+
+---
+
+## 2. `VeriClaim/tools/`
+
+**Purpose:** Bulletproof, reusable utility functions that perform concrete actions (mostly I/O, parsing, loading, encoding) and can be called from anywhere at any time.
+
+**What belongs here:**
+- Reading files from a path and returning clean content (JSON reader, text/PDF extractor, image loader + base64 encoder).
+- Safe LLM client / API call wrappers.
+- Contract/policy loaders.
+
+**Specification & Rules:**
+- **Bulletproof by default:** Always check path existence, file type, non-empty content, encoding/JSON/PDF validity before returning. Fail with clear, explicit errors (`FileNotFoundError`, `ValueError`, etc.) instead of silent crashes.
+- **Stateless & single-purpose:** Take inputs, do the job safely, return raw or typed data. Do not hardcode pipeline decisions inside a tool.
+- Naming convention: `TOOL_<name>.py`.
+
+**Current files:**
+- `TOOL_file_reader.py` — `resolve_dossier_paths`, `read_readable_file`, `read_text_file`, `read_json_file`, `verify_attachments`
+- `TOOL_llm.py` — `get_llm_config`, `call_llm_json` (env check + LiteLLM JSON call + optional Pydantic validation)
+
+---
+
+## 3. `VeriClaim/middleware/`
+
+**Purpose:** The glue and validation layer. Any function that **links two components/sources together** or **verifies validity** of data, config, or outputs lives here.
+
+**What belongs here:**
+- Linking a `Claim` to its `Policy` (inline or resolving `policy_id` against `policies.json`).
+- Checking `.env` / API keys (`LLM_API_KEY`, `LLM_MODEL`) before running phases.
+- Validating `EvidenceStore` integrity and checking that every decision citation (`ev-*`, `C-*`) actually exists (preventing hallucinations / `citation_invalid`).
+- Consistency checks, cross-modal validation, and normalization helpers used across multiple places.
+
+**Specification & Rules:**
+- **Use it everywhere a check or link repeats:** Whenever validation or linking logic starts getting reused (or clutters a phase file), extract it into a small, clear function in `middleware/`.
+- **Why:** Keeps `engine/` super readable (step 1 -> step 2 -> step 3) and makes every rule easy to explain, test, and swap out as the codebase grows.
+- Naming convention: `MID_<name>.py`.
+
+**Current files:**
+- `MID_dossier_validator.py` — `link_claim_policy` (inline or `policies.json` lookup), `validate_and_load_dossier` (schema + required fields + attachment checks)
+
+---
+
+## 4. `VeriClaim/engine/`
+
+**Purpose:** The pipeline runner. Holds the execution flow of VeriClaim, split cleanly with **one file per phase** plus the main orchestrator that runs them end-to-end.
+
+**What belongs here:**
+- One file per pipeline phase (e.g., ingestion/validation, zero-shot classification, specialist extractors, contract RAG, fraud & consistency, blind arbitrator, output letter).
+- The main runner / orchestrator that executes phases deterministically in sequence (or parallel where independent), handles error states (`invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`), and returns the final result.
+
+**Specification & Rules:**
+- **Phase files stay focused on logic & flow:** Delegate file/PDF/image reading to `tools/`, delegate linking/checks to `middleware/`, and pass typed `models/` objects between phases.
+- **Blind arbitrator boundary:** The arbitration phase receives **only** the validated `EvidenceStore` (and retrieved clauses) — never raw dossier files.
+- Naming convention: `PHASE_<n>_<name>.py` for phases, `ENGINE_runner.py` for the main pipeline runner.
+
+**Current files:**
+- `PHASE_1_ingestion_classification.py` — `classify_domain`, `run_phase_1` (Phase 1: file/schema validation, policy link, attachment checks, zero-shot domain classification, domain mismatch flag)
+- `ENGINE_runner.py` — `run_pipeline` (main deterministic runner + CLI entry point)
+
+---
+
+## Quick Rule of Thumb ("Where does this new function go?")
+
+- Is it a **data shape / schema**? -> `models/`
+- Does it **read, parse, encode, or fetch** something safely? -> `tools/`
+- Does it **validate something or connect two pieces together**? -> `middleware/`
+- Is it a **pipeline step or the main runner**? -> `engine/`

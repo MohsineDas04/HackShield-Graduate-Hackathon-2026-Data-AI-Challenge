@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 800 >>
+stream
+BT
+/F2 13 Tf
+50 765 Td
+(AQUAFIX PLUMBING - REPAIR ESTIMATE \(SYNTHETIC MOCK\)) Tj
+/F1 10.5 Tf
+0 -26 Td
+(Document Type: Plumbing & Water Damage Estimate \(Synthetic Test Data\)) Tj
+0 -17 Td
+(Estimate Reference: EST-MOCK-2026-404) Tj
+0 -17 Td
+(Issue Date: 2026-12-10) Tj
+0 -17 Td
+(Claim Reference: CLM-MOCK-007) Tj
+0 -17 Td
+(Property Location: Apartment 4B - Kitchen) Tj
+0 -17 Td
+0 -12 Td
+(Damaged Zone: Kitchen sink drain pipe and lower wooden cabinet base) Tj
+0 -17 Td
+0 -12 Td
+(Breakdown:) Tj
+0 -17 Td
+(  - Replace burst under-sink supply & P-trap assembly: 240.00 EUR) Tj
+0 -17 Td
+(  - Water extraction, drying & mold treatment: 290.00 EUR) Tj
+0 -17 Td
+(  - Lower sink cabinet panel repair & plumbing labor \(4.0 hrs\): 420.00 EUR) Tj
+0 -17 Td
+0 -12 Td
+(Total Amount TTC: 950.00 EUR) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1247
+%%EOF

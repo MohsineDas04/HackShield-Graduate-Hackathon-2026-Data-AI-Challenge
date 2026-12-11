@@ -1,0 +1,22 @@
+{
+  "claim_id": "CLM-H-008",
+  "declared_at": "2026-12-11T08:10:00Z",
+  "incident": {
+    "date": "2026-12-10",
+    "location": "Apartment Residence Les Jardins - Courtyard parking bay 12",
+    "description": "During a severe night storm at the apartment complex, a tree branch fell onto the parked vehicle roof and hood, shattering the panoramic glass sunroof and leaking rain water onto the front car seats.",
+    "estimated_amount_eur": 3450
+  },
+  "policy": {
+    "policy_id": "POL-H-008",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "glass", "storm"],
+    "deductible_eur": 350
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-car-roof-sunroof.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

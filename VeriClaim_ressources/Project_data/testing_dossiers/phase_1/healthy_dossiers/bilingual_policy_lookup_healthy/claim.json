@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-H-007",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "collision",
+    "location": "Rond-point Hassan II - Rabat",
+    "description": "Accrochage lateral droit en sortant du rond-point : aile avant droite rayee et retroviseur passager casse (side mirror broken during roundabout lane merge)."
+  },
+  "estimated_amount_eur": 980,
+  "policy_id": "POL-H-007",
+  "attachments": [
+    "damage-side-mirror.jpg",
+    "repair-estimate.pdf"
+  ],
+  "reported_by": "policyholder"
+}

@@ -14,8 +14,9 @@ def encode_image(image_path: str) -> str:
 
 
 base64_image = encode_image(
-    "VeriClaim_ressources/Project_data/mock-dossier-06"
-    "-catastrophic-total-loss/damage-catastrophic.jpg"
+    "VeriClaim_ressources/Project_data/testing_dossiers/phase_1/"
+    "healthy_dossiers/catastrophic_total_loss_healthy/"
+    "damage-catastrophic.jpg"
 )
 
 expected_structure = {
