@@ -109,9 +109,36 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 
 ---
 
+## 5. `VeriClaim/backend/`
+
+**Purpose:** FastAPI HTTP API exposing the deterministic Phases 1–4 pipeline for folder/file uploads, asynchronous job polling, sample dossier inspection, persisted run bundles, and human review updates.
+
+**Current files:**
+- `schemas.py` — Pydantic API schemas (`HealthResponse`, `DossierAnalyzeRequest`, `DossierSampleInfo`, `MediaFileRef`, `JobStatusResponse`, `RunBundleSummary`, `RunBundleDetail`, `HumanReviewRequest`)
+- `job_manager.py` — thread-safe `BackendJobManager` handling `webkitdirectory` uploads, safe file serving, background job stages, sample dossiers, and `results/<claim_id>/` reads/reviews
+- `app.py` — `create_app`, CORS setup (`localhost:3000`), and `/api/health`, `/api/contract`, `/api/dossiers`, `/api/analyze/*`, `/api/jobs/*`, `/api/runs/*` routes
+- `run_server.py` — Uvicorn launcher (`uv run python -m VeriClaim.backend.run_server`)
+
+---
+
+## 6. `VeriClaim/frontend/`
+
+**Purpose:** Next.js (App Router) + TypeScript + TailwindCSS web interface connected directly to `VeriClaim/backend/`.
+
+**Current structure:**
+- `src/lib/types.ts` & `src/lib/api.ts` — typed API client & downloadable report builder
+- `src/components/UploadWorkspace.tsx` — dual upload flow (`Full folder` auto-submitting directly to waiting vs `File by file` staging list with `Add more files` + `Submit & Analyze`) plus sample dossier & recent results drawers
+- `src/components/WaitingView.tsx` — 4-step live pipeline progress screen (`Validation` -> `Analyzation` -> `Arbitration` -> `Preparing results`) synced with `/api/jobs/{jobId}`
+- `src/components/ResultsView.tsx` — clean results report page with `Download report`, written decision, image gallery + Prev/Next lightbox navigation, grounded `ev-*` proofs, cited `C-*` clauses, policyholder letter preview, and adjuster review form
+- `src/app/` — `/`, `/waiting/[jobId]`, `/results/[jobId]`, `/results/run/[claimId]`
+
+---
+
 ## Quick Rule of Thumb ("Where does this new function go?")
 
-- Is it a **data shape / schema**? -> `models/`
+- Is it a **data shape / schema**? -> `models/` (or `backend/schemas.py` for HTTP payloads)
 - Does it **read, parse, encode, or fetch** something safely? -> `tools/`
 - Does it **validate something or connect two pieces together**? -> `middleware/`
 - Is it a **pipeline step or the main runner**? -> `engine/`
+- Is it an **HTTP route, CORS/upload handler, or job API**? -> `backend/`
+- Is it a **UI view, interactive upload, or client page**? -> `frontend/`

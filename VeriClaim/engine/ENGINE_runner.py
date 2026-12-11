@@ -2,7 +2,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from VeriClaim.engine.PHASE_1_ingestion_classification import run_phase_1
 from VeriClaim.engine.PHASE_2_audio_analysis import run_audio_analysis
 from VeriClaim.engine.PHASE_2_image_analysis import run_image_analysis
@@ -33,9 +33,16 @@ def run_pipeline(
     schema_path: str | Path = DEFAULT_EVIDENCE_STORE_SCHEMA_PATH,
     decision_output_path: str | Path | None = None,
     results_dir: str | Path | None = Path("results"),
+    progress_callback: Callable[[str, int, str], None] | None = None,
 ) -> dict[str, Any]:
     """Main deterministic VeriClaim engine runner executing phases in order."""
     started = time.perf_counter()
+
+    def _report(stage: str, pct: int, msg: str) -> None:
+        if progress_callback is not None:
+            progress_callback(stage, pct, msg)
+
+    _report("phase_1", 10, "Validating dossier schema, policy link & claim domain...")
     phase_1_result = run_phase_1(input_path)
     claim = phase_1_result["claim"]
     policy = phase_1_result["policy"]
@@ -52,15 +59,15 @@ def run_pipeline(
     phase_4_letter = None
     phase_4_metrics = None
     phase_4_bundle_paths = None
-    phase_3_consistency = None
-    evidence_store_payload = None
 
     if classification.domain == "auto" and not phase_1_result["domain_mismatch"]:
+        _report("phase_2", 30, "Extracting multimodal evidence (images, documents, audio)...")
         image_evidences = run_image_analysis(claim, phase_1_result["attachment_paths"])
         document_evidences = run_document_analysis(claim, phase_1_result["attachment_paths"])
         audio_evidences = run_audio_analysis(
             claim, phase_1_result["attachment_paths"], image_evidences, document_evidences
         )
+        _report("phase_3", 60, "Evaluating contract clauses, fraud score & global consistency...")
         phase_3_contract = run_contract_reasoning(
             claim=claim,
             policy=policy,
@@ -97,12 +104,14 @@ def run_pipeline(
             consistency_analysis=phase_3_consistency,
             schema_path=schema_path,
         )
+        _report("phase_4", 82, "Running blind arbitration & drafting policyholder letter...")
         phase_4_decision = run_arbitration_decision(
             evidence_store=evidence_store,
             verified_clauses=phase_3_contract["verified_clauses"],
             policy_checks=phase_3_contract["reasoning"].policy_checks,
             decision_output_path=decision_output_path,
         )
+        _report("preparing", 92, "Drafting policyholder letter & preparing final results...")
         claim_metadata = build_letter_claim_metadata(claim, policy)
         payout_breakdown = extract_payout_breakdown(
             evidence_store, phase_3_contract["verified_clauses"]
@@ -188,6 +197,7 @@ def run_pipeline(
         if phase_4_bundle_paths is not None:
             output["phase_4"]["bundle_paths"] = phase_4_bundle_paths
 
+    _report("completed", 100, "Claim analysis pipeline finished.")
     return output
 
 

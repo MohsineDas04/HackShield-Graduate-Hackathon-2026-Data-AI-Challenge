@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --gradient-start: #1d4ed8;
+  --gradient-mid: #002682;
+  --gradient-end: #000000;
+  --light-primary: #0037b0;
+  --light-on-primary: #ffffff;
+  --light-primary-container: #1d4ed8;
+  --light-background: #ffffff;
+  --light-on-background: #000000;
+  --light-surface: #ffffff;
+  --light-surface-container-low: #f5f7ff;
+  --light-surface-container: #eff3fe;
+  --light-surface-container-high: #e2e1ed;
+  --light-on-surface: #000000;
+  --light-on-surface-variant: #434655;
+  --light-outline: #747686;
+  --light-outline-variant: #e0e1f4;
+}
+
+@theme inline {
+  --color-gradient-start: var(--gradient-start);
+  --color-gradient-mid: var(--gradient-mid);
+  --color-gradient-end: var(--gradient-end);
+  --color-light-primary: var(--light-primary);
+  --color-light-on-primary: var(--light-on-primary);
+  --color-light-primary-container: var(--light-primary-container);
+  --color-light-background: var(--light-background);
+  --color-light-on-background: var(--light-on-background);
+  --color-light-surface: var(--light-surface);
+  --color-light-surface-container-low: var(--light-surface-container-low);
+  --color-light-surface-container: var(--light-surface-container);
+  --color-light-surface-container-high: var(--light-surface-container-high);
+  --color-light-on-surface: var(--light-on-surface);
+  --color-light-on-surface-variant: var(--light-on-surface-variant);
+  --color-light-outline: var(--light-outline);
+  --color-light-outline-variant: var(--light-outline-variant);
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-headline: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+body {
+  background: var(--light-background);
+  color: var(--light-on-background);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.axa-mark {
+  filter: drop-shadow(0 0 1px rgba(0, 21, 81, 0.45));
+}
+
+@keyframes enter-from-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-36vw);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes enter-from-top {
+  0% {
+    opacity: 0;
+    transform: translateY(-18vh);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enter-from-right {
+  0% {
+    opacity: 0;
+    transform: translateX(36vw);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wake-up {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(0.4);
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.6);
+    transform: translate3d(var(--drift-x, 6px), 10vh, 0) scale(1);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift-x, 6px) * -1), 102vh, 0) scale(0.8);
+  }
+}
+
+@keyframes star-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(0deg);
+    opacity: calc(var(--star-opacity, 0.65) * 0.65);
+  }
+  50% {
+    transform: translate3d(var(--dx, 24px), var(--dy, -18px), 0) scale(1.15)
+      rotate(25deg);
+    opacity: var(--star-opacity, 0.65);
+  }
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.anim-from-left {
+  animation: enter-from-left 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-from-top {
+  animation: enter-from-top 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-from-right {
+  animation: enter-from-right 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-wake-up {
+  animation: wake-up 900ms cubic-bezier(0.25, 0.1, 0.25, 1) 250ms both;
+}
+.anim-reveal {
+  animation: reveal-up 420ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.anim-core-pulse {
+  animation: core-pulse 2.2s ease-in-out infinite;
+}
+.anim-orbit {
+  animation: orbit-spin 9s linear infinite;
+}
+.animate-sweep {
+  animation: sweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.snow-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  animation: snow-fall var(--fall-duration, 9s) linear var(--fall-delay, 1.1s)
+    infinite;
+}
+
+.floating-star {
+  position: absolute;
+  pointer-events: none;
+  animation: star-drift var(--star-duration, 4.2s) ease-in-out
+    var(--star-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-from-left,
+  .anim-from-top,
+  .anim-from-right,
+  .anim-wake-up,
+  .anim-reveal,
+  .anim-core-pulse,
+  .anim-orbit,
+  .animate-sweep {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .snow-dot,
+  .floating-star {
+    display: none;
+  }
+}

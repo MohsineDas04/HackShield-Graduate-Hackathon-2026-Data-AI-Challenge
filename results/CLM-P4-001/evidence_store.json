@@ -57,12 +57,12 @@
       "evidence_id": "ev-image-1",
       "source_type": "image",
       "source_ref": "damage-headlight-bumper.jpg",
-      "claim": "The left front bumper corner shows heavy scuffing and deep paint scratches, and the adjacent left headlight lens is severely cracked/shattered. Replacing the headlight assembly and repairing/repainting the bumper corner constitutes moderate damage estimated at 650 EUR.",
+      "claim": "Visible damage on the front left corner of the vehicle includes a shattered left headlight lens requiring full assembly replacement and significant paint scuffs and abrasions on the front bumper corner requiring refinishing and repainting. Severity is moderate due to the broken lighting component and bumper surface damage, with an estimated repair cost of 750 EUR covering parts, paint materials, and labor.",
       "confidence": 0.95,
       "attributes": {
         "zone": "front_bumper",
         "severity": "moderate",
-        "estimated_cost_eur": 650.0,
+        "estimated_cost_eur": 750.0,
         "visible_damage": true,
         "image_quality": "good"
       }
@@ -71,7 +71,7 @@
       "evidence_id": "ev-doc-1",
       "source_type": "pdf",
       "source_ref": "repair-estimate.pdf",
-      "claim": "METRO BODYWORK & LIGHTING GARAGE | Document Type: Repair Quote | Quote Date: 2026-12-09 | Total Amount TTC: 980.00 EUR",
+      "claim": "METRO BODYWORK & LIGHTING GARAGE | Document Type: Repair Quote | Quote Date: 2026-12-09 | Damaged Zones: front_bumper, front-left headlight | Total Amount TTC: 980.00 EUR",
       "confidence": 1.0,
       "attributes": {
         "doc_type": "repair_quote",

@@ -16,7 +16,9 @@ The repository is organized into **four top-level directories**, separating the 
 │   ├── models/                                 # Pydantic schemas (Claim, Policy, Classification, Specialist, Clause, EvidenceStore, Decision)
 │   ├── tools/                                  # Bulletproof reusable I/O, BM25 RAG & LLM wrappers (TOOL_file_reader, TOOL_llm, TOOL_contract_rag)
 │   ├── middleware/                             # Validation, linking & rules (MID_dossier_validator, MID_evidence_builder, MID_policy_gates, MID_fraud_rules, MID_consistency_checks, MID_arbitration_guardrails)
-│   └── engine/                                 # Pipeline phases 1–4 & main runner (PHASE_1_*, PHASE_2_*, PHASE_3_*, PHASE_4_*, ENGINE_runner)
+│   ├── engine/                                 # Pipeline phases 1–4 & main runner (PHASE_1_*, PHASE_2_*, PHASE_3_*, PHASE_4_*, ENGINE_runner)
+│   ├── backend/                                # FastAPI REST server, upload/job manager & Uvicorn launcher (app, job_manager, schemas, run_server)
+│   └── frontend/                               # Next.js + TailwindCSS web app (Upload -> 4-step Waiting -> Clean Results & Report Download)
 ├── VeriClaim_architecture/                     # Architecture specs, data analysis & test docs
 │   ├── data_demonstartion.md                   # Detailed breakdown of starter datasets, schemas & edge cases
 │   ├── dirs_specifications.md                  # Folder specs & dependency rules inside VeriClaim/
@@ -146,6 +148,12 @@ flowchart TD
 
    # Full Phase 4 suite (12 arbitration/payout/letter dossiers + retry/guardrail checks)
    uv run python VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py
+
+   # Start the FastAPI backend server (http://localhost:8000, docs at /docs)
+   uv run python -m VeriClaim.backend.run_server
+
+   # Start the Next.js + TailwindCSS frontend (http://localhost:3000)
+   cd VeriClaim/frontend && npm install && npm run dev
    ```
 
 ---
@@ -167,6 +175,8 @@ flowchart TD
 | Phase 4 Step 1: Blind Arbitration (`decision.json`) | [`PHASE_4_arbitration.py`](VeriClaim/engine/PHASE_4_arbitration.py) | Done | Strict `EvidenceStore` + `C-*` isolation, 2-retry `citation_invalid` guardrail, deterministic payout math |
 | Phase 4 Step 2: Settlement / Review Letter Drafting | [`PHASE_4_letter_drafting.py`](VeriClaim/engine/PHASE_4_letter_drafting.py) | Done | Bilingual policyholder letter synchronized with verdict/payout & run bundle persistence |
 | Phase 4 Test Dossiers & Suite | [`fourthphaseDecision_TEST.py`](VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py) | Done (16/16 OK) | 12 dossiers across 4 tiers + 4 guardrail/retry checks + `results/<claim_id>/` bundle verification ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
+| FastAPI Backend API Server | [`VeriClaim/backend/`](VeriClaim/backend/app.py) | Done | Upload/sample async jobs, live phase polling, media file serving, `results/` runs & human review endpoints |
+| Next.js + TailwindCSS Frontend | [`VeriClaim/frontend/`](VeriClaim/frontend/src/app/page.tsx) | Done | Dual folder/file upload, 4-step waiting tracker, clean results page with image lightbox, proofs & report download |
 
 ---
 

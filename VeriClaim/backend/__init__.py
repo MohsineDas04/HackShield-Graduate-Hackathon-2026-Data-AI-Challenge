@@ -1,0 +1,1 @@
+"""VeriClaim FastAPI backend package."""

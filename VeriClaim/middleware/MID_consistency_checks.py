@@ -163,7 +163,8 @@ def check_spatial_and_severity_alignment(
     )
     any_visible_damage = any(
         bool(img.attributes.get("visible_damage"))
-        and str(img.attributes.get("image_quality") or "good") != "unrelated_or_stock"
+        and str(img.attributes.get("image_quality") or "good")
+        != "unrelated_or_stock"
         for img in image_evidences
     )
     for img in image_evidences:
