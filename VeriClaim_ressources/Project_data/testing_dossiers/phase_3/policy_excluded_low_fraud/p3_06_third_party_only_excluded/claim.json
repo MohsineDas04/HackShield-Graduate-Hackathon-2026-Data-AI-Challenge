@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-P3-006",
+  "domain": "auto",
+  "declared_at": "2026-12-07T14:30:00Z",
+  "incident": {
+    "date": "2026-12-06",
+    "type": "collision",
+    "location": "City ring road exit",
+    "description": "Rear-ended a wooden fence post while backing up; dented trunk lid and rear bumper.",
+    "estimated_amount_eur": 2100
+  },
+  "policy": {
+    "policy_id": "POL-P3-006",
+    "product": "auto-basic",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["third_party_liability"],
+    "deductible_eur": 0
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-trunk-dent.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" },
+    { "type": "audio", "path": "statement.mp3" }
+  ]
+}

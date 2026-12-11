@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-P3-012",
+  "domain": "auto",
+  "declared_at": "2026-12-10T18:30:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "type": "collision",
+    "location": "Highway A2 exit",
+    "description": "Severe rear-end crash; rear bumper and trunk destroyed.",
+    "estimated_amount_eur": 9500
+  },
+  "policy": {
+    "policy_id": "POL-P3-012",
+    "product": "auto-premium",
+    "effective_from": "2026-11-15",
+    "effective_to": "2027-11-14",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 500
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-intact-sedan.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" },
+    { "type": "audio", "path": "statement.mp3" }
+  ]
+}

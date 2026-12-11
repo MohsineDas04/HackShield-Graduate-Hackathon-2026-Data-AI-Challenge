@@ -1,5 +1,6 @@
 from pathlib import Path
 from VeriClaim.models.MODEL_claim import Attachment, Claim
+from VeriClaim.models.MODEL_clause import ContractClause
 from VeriClaim.models.MODEL_evidence_store import EvidenceItem
 from VeriClaim.models.MODEL_specialist import (
     AudioAnalysis,
@@ -26,11 +27,13 @@ EXCLUSION_PATTERNS = (
 ZONE_KEYWORDS: dict[str, tuple[str, ...]] = {
     "front_bumper": (
         "front_bumper", "front bumper", "front end", "front-end", "headlight", "grille",
+        "front-left", "front left", "front-right", "front right",
         "pare-chocs avant", "phare", "calandre", "avant",
     ),
     "rear_bumper": (
         "rear_bumper", "rear bumper", "rear end", "rear-end", "trunk", "tail light",
-        "taillight", "quarter panel", "rear", "arriere", "arrière", "coffre", "feu arriere",
+        "taillight", "quarter panel", "rear-left", "rear left", "rear-right", "rear right",
+        "rear", "arriere", "arrière", "coffre", "feu arriere",
     ),
     "left_side": (
         "left_side", "left side", "left door", "left fender", "front-left", "front left",
@@ -45,6 +48,21 @@ ZONE_KEYWORDS: dict[str, tuple[str, ...]] = {
     "roof": ("roof", "toit", "pillar"),
     "underbody_mechanical": ("underbody_mechanical", "wheel", "tire", "suspension", "rim", "roue", "pneu"),
 }
+
+COMPATIBLE_ZONE_GROUPS: tuple[set[str], ...] = (
+    {"front_bumper", "hood"},
+    {"roof", "windshield"},
+    {"hood", "underbody_mechanical"},
+)
+
+
+def expand_compatible_zones(zones: set[str]) -> set[str]:
+    """Expand anatomically adjacent vehicle zones so single-tag photo labels align with multi-part narratives."""
+    expanded = set(zones)
+    for group in COMPATIBLE_ZONE_GROUPS:
+        if expanded & group:
+            expanded |= group
+    return expanded
 
 
 def get_image_attachments(
@@ -195,13 +213,17 @@ def cross_check_audio_claims(
                 f"Zone mismatch: audio claims {extraction.spoken_zones}, "
                 "but images show no visible damage."
             )
-        elif image_canon and not (spoken_canon & image_canon):
+        elif image_canon and not (
+            expand_compatible_zones(spoken_canon) & expand_compatible_zones(image_canon)
+        ):
             zone_conflict = True
             details_parts.append(
                 f"Zone mismatch: audio mentions {sorted(spoken_canon)}, "
                 f"while images show {sorted(image_canon)}."
             )
-        if doc_canon and not (spoken_canon & doc_canon):
+        if doc_canon and not (
+            expand_compatible_zones(spoken_canon) & expand_compatible_zones(doc_canon)
+        ):
             zone_conflict = True
             details_parts.append(
                 f"Zone mismatch: audio mentions {sorted(spoken_canon)}, "
@@ -357,3 +379,96 @@ def build_audio_evidence(
             "cross_check": analysis.cross_check.model_dump(mode="json"),
         },
     )
+
+
+def build_form_evidences(claim: Claim) -> list[EvidenceItem]:
+    """Normalize claim.json form fields into traceable ev-form-* EvidenceItems."""
+    items = [
+        EvidenceItem(
+            evidence_id="ev-form-incident-date",
+            source_type="form",
+            source_ref="claim.json#/incident/date",
+            claim=f"Declared incident date is {claim.incident.date.isoformat()}.",
+            confidence=1.0,
+            attributes={
+                "incident_date": claim.incident.date.isoformat(),
+                "declared_at": claim.declared_at.isoformat() if claim.declared_at else None,
+            },
+        ),
+        EvidenceItem(
+            evidence_id="ev-form-incident-description",
+            source_type="form",
+            source_ref="claim.json#/incident/description",
+            claim=f"Declared incident ({claim.incident.type or 'unspecified'}): {claim.incident.description}",
+            confidence=1.0,
+            attributes={
+                "incident_type": claim.incident.type,
+                "location": claim.incident.location,
+                "description": claim.incident.description,
+            },
+        ),
+    ]
+    amt = claim.estimated_amount_eur if claim.estimated_amount_eur is not None else claim.incident.estimated_amount_eur
+    if amt is not None:
+        items.append(
+            EvidenceItem(
+                evidence_id="ev-form-claimed-amount",
+                source_type="form",
+                source_ref="claim.json#/estimated_amount_eur",
+                claim=f"Claimant declared an estimated repair amount of {amt:.2f} EUR.",
+                confidence=1.0,
+                attributes={"estimated_amount_eur": amt},
+            )
+        )
+    return items
+
+
+def build_policy_evidences(policy) -> list[EvidenceItem]:
+    """Normalize Policy terms into a traceable ev-policy-coverage EvidenceItem."""
+    coverages = [policy.coverage] if isinstance(policy.coverage, str) else list(policy.coverage)
+    return [
+        EvidenceItem(
+            evidence_id="ev-policy-coverage",
+            source_type="contract",
+            source_ref=f"{policy.policy_id}#coverage",
+            claim=(
+                f"Policy {policy.policy_id} ({policy.product or 'standard'}) covers {coverages} "
+                f"with deductible {policy.deductible_eur:.2f} EUR"
+                + (
+                    f" from {policy.effective_from.isoformat()} to {policy.effective_to.isoformat()}."
+                    if policy.effective_from and policy.effective_to
+                    else "."
+                )
+            ),
+            confidence=1.0,
+            attributes={
+                "policy_id": policy.policy_id,
+                "product": policy.product,
+                "coverages": coverages,
+                "effective_from": policy.effective_from.isoformat() if policy.effective_from else None,
+                "effective_to": policy.effective_to.isoformat() if policy.effective_to else None,
+                "deductible_eur": policy.deductible_eur,
+            },
+        )
+    ]
+
+
+def build_contract_evidences(
+    applicable_clause_ids: list[str], clauses: list[ContractClause]
+) -> list[EvidenceItem]:
+    """Map verified C-* clauses into traceable ev-contract-* EvidenceItems."""
+    by_id = {c.clause_id: c for c in clauses}
+    items: list[EvidenceItem] = []
+    for cid in applicable_clause_ids:
+        clause = by_id[cid]
+        items.append(
+            EvidenceItem(
+                evidence_id=f"ev-contract-{cid.lower()}",
+                source_type="contract",
+                source_ref=f"contract#{cid}",
+                claim=f"{cid} ({clause.title}): {clause.text}",
+                confidence=1.0,
+                attributes={"clause_id": cid, "title": clause.title, "text": clause.text},
+            )
+        )
+    return items

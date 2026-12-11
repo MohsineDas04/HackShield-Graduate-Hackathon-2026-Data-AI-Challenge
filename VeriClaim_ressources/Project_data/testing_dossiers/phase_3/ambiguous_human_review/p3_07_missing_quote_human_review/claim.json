@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-P3-007",
+  "domain": "auto",
+  "declared_at": "2026-12-08T08:50:00Z",
+  "incident": {
+    "date": "2026-12-06",
+    "type": "collision",
+    "location": "Downtown parking garage",
+    "description": "Front bumper scraped and cracked against a concrete wall; repair quote not obtained yet.",
+    "estimated_amount_eur": 1600
+  },
+  "policy": {
+    "policy_id": "POL-P3-007",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-front-curb.jpg" }
+  ]
+}

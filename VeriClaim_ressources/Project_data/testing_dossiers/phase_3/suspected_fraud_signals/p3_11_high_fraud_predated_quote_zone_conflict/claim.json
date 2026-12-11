@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-011",
+  "domain": "auto",
+  "declared_at": "2026-12-08T13:00:00Z",
+  "incident": {
+    "date": "2026-12-07",
+    "type": "collision",
+    "location": "Boulevard Abdelmoumen",
+    "description": "Left-side door and fender collision at intersection; major left bodywork damage.",
+    "estimated_amount_eur": 5800
+  },
+  "policy": {
+    "policy_id": "POL-P3-011",
+    "product": "auto-standard",
+    "effective_from": "2026-11-20",
+    "effective_to": "2027-11-19",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 400
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-front-bumper-dent.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

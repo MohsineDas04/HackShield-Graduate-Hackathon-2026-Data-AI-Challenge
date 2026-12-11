@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-P3-003",
+  "domain": "auto",
+  "declared_at": "2026-12-04T15:00:00Z",
+  "incident": {
+    "date": "2026-10-20",
+    "type": "collision",
+    "location": "Office street parking bay",
+    "description": "Minor dent on the front-right passenger door from a parking lot door strike; reported 45 days late due to business travel abroad.",
+    "estimated_amount_eur": 1120
+  },
+  "policy": {
+    "policy_id": "POL-P3-003",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 250
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-right-door-dent.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" },
+    { "type": "audio", "path": "statement.mp3" }
+  ]
+}

@@ -13,21 +13,23 @@ The repository is organized into **four top-level directories**, separating the 
 ```text
 .
 ├── VeriClaim/                                  # Core application package (models -> tools -> middleware -> engine)
-│   ├── models/                                 # Pydantic schemas (Claim, Policy, Classification, EvidenceStore, Decision)
-│   ├── tools/                                  # Bulletproof reusable I/O & LLM wrappers (TOOL_file_reader, TOOL_llm)
-│   ├── middleware/                             # Shared validation & linking (MID_dossier_validator)
-│   └── engine/                                 # Pipeline phases & runner (PHASE_1_ingestion_classification, ENGINE_runner)
+│   ├── models/                                 # Pydantic schemas (Claim, Policy, Classification, Specialist, Clause, EvidenceStore, Decision)
+│   ├── tools/                                  # Bulletproof reusable I/O, BM25 RAG & LLM wrappers (TOOL_file_reader, TOOL_llm, TOOL_contract_rag)
+│   ├── middleware/                             # Validation, linking & rules (MID_dossier_validator, MID_evidence_builder, MID_policy_gates, MID_fraud_rules, MID_consistency_checks)
+│   └── engine/                                 # Pipeline phases 1–3 & main runner (PHASE_1_*, PHASE_2_*, PHASE_3_*, ENGINE_runner)
 ├── VeriClaim_architecture/                     # Architecture specs, data analysis & test docs
 │   ├── data_demonstartion.md                   # Detailed breakdown of starter datasets, schemas & edge cases
 │   ├── dirs_specifications.md                  # Folder specs & dependency rules inside VeriClaim/
-│   ├── tests_demonstration.md                  # Phase-by-phase testing dossier guide (16 Phase 1 cases)
-│   └── Project-architecture.tldr               # Visual architecture diagram
+│   ├── tests_demonstration.md                  # Phase-by-phase testing dossier guide (Phase 1, 2 & 3 suites)
+│   └── projectArchitecture.tldr                # Visual architecture diagram
 ├── VeriClaim_implementation/                   # Standalone smoke & integration test scripts
 │   └── TESTS/
 │       ├── chatCompletion_TEST.py              # LiteLLM connectivity smoke test
 │       ├── imageAnalysis_TEST.py               # Vision model structured damage test
 │       ├── zeroshotClassifier_TEST.py          # Zero-shot classifier prototype test
-│       └── phaseingestionClassification_TEST.py# Full Phase 1 suite across all 16 healthy & corrupted dossiers
+│       ├── phaseingestionClassification_TEST.py# Full Phase 1 suite across all 16 healthy & corrupted dossiers
+│       ├── filesAnalyses_TEST.py               # Phase 2 multimodal analyzer test script
+│       └── thirdphaseEvidence_TEST.py          # Full Phase 3 stress suite (12 dossiers + edge cases + schema validation)
 ├── VeriClaim_ressources/                       # Hackathon starter kit, contracts, datasets & evaluation rules
 │   ├── Project_contracts/
 │   │   └── evidence-store.schema.json
@@ -38,7 +40,10 @@ The repository is organized into **four top-level directories**, separating the 
 │   │   ├── RESULTS_EXPECTATIONS.md
 │   │   └── Sinistres_Fraude_VeriClaim_Fiche_Projet_Hackathon 1 1.docx
 │   └── Project_data/
-│       ├── testing_dossiers/phase_1/           # 8 healthy + 8 corrupted standardized test dossiers
+│       ├── testing_dossiers/
+│       │   ├── phase_1/                        # 8 healthy + 8 corrupted standardized test dossiers
+│       │   ├── phase_2/                        # 12 multimodal test dossiers (images, PDFs/TXT, audio)
+│       │   └── phase_3/                        # 12 policy, coherence & fraud dossiers + auto-policy-extended.md
 │       ├── sample-claim/                       # CLM-DEMO-001 end-to-end synthetic dossier
 │       ├── synthetic-dataset/                  # CLM-SYN-001..004 labeled test pack + policies + clauses
 │       ├── vehide/                             # Download instructions for Kaggle VehiDE (~13.9k photos)
@@ -125,13 +130,16 @@ flowchart TD
    - `SUPABASE_URL`, `SUPABASE_ANON_KEY` — *(optional)* persistence
    - `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` — *(optional)* LLMOps tracing
 
-4. **Run the Phase 1 engine or full test suite:**
+4. **Run the engine or full test suites:**
    ```bash
-   # Single dossier through the engine runner
-   uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_1/healthy_dossiers/clean_collision_healthy
+   # Single dossier through the engine runner (Phases 1–3)
+   uv run python -m VeriClaim.engine.ENGINE_runner VeriClaim_ressources/Project_data/testing_dossiers/phase_3/clean_covered_low_fraud/p3_01_clean_rear_quarter_low_fraud
 
    # Full Phase 1 suite (8 healthy + 8 corrupted dossiers + edge cases)
    uv run python VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py
+
+   # Full Phase 3 suite (12 policy/fraud/consistency dossiers + schema/citation guards)
+   uv run python VeriClaim_implementation/TESTS/thirdphaseEvidence_TEST.py
    ```
 
 ---
@@ -145,11 +153,12 @@ flowchart TD
 | Pydantic Data Models | [`VeriClaim/models/`](VeriClaim/models/) | Done | `Claim`, `Policy`, `DomainClassification`, `EvidenceStore`, `DecisionOutcome`, `Specialist`, `Clause` |
 | Reusable File & LLM Tools | [`VeriClaim/tools/`](VeriClaim/tools/) | Done | Bulletproof file/JSON reader + LiteLLM JSON wrapper |
 | Phase 1: Ingestion & Classification | [`PHASE_1_ingestion_classification.py`](VeriClaim/engine/PHASE_1_ingestion_classification.py) | Done | File/schema checks, policy link (`MID_dossier_validator`), zero-shot domain classification |
-| Engine Runner | [`ENGINE_runner.py`](VeriClaim/engine/ENGINE_runner.py) | Done (Phase 1) | Deterministic CLI & pipeline entrypoint |
+| Phase 2: Multimodal Specialists (Image, PDF, Audio) | [`PHASE_2_image_analysis.py`](VeriClaim/engine/PHASE_2_image_analysis.py), [`PHASE_2_pdf_extraction.py`](VeriClaim/engine/PHASE_2_pdf_extraction.py), [`PHASE_2_audio_analysis.py`](VeriClaim/engine/PHASE_2_audio_analysis.py) | Done | Objective vision (+ `.svg`->PNG), `pypdf`/`.txt` + scanned fallback, EN/FR audio + Python cross-check (`MID_evidence_builder`) |
+| Phase 3: Contract RAG, Fraud & Consistency | [`PHASE_3_contract_reasoning.py`](VeriClaim/engine/PHASE_3_contract_reasoning.py), [`PHASE_3_fraud_scoring.py`](VeriClaim/engine/PHASE_3_fraud_scoring.py), [`PHASE_3_consistency_check.py`](VeriClaim/engine/PHASE_3_consistency_check.py) | Done | BM25 retrieval + `C-01`..`C-13` gates, weighted fraud scoring, cross-modal consistency & `evidence-store.schema.json` validation |
+| Engine Runner | [`ENGINE_runner.py`](VeriClaim/engine/ENGINE_runner.py) | Done (Phases 1–3) | Deterministic CLI & pipeline entrypoint outputting schema-validated `EvidenceStore` |
 | Phase 1 Test Dossiers & Suite | [`phaseingestionClassification_TEST.py`](VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py) | Done (19/19 OK) | 8 healthy + 8 corrupted dossiers + extra edge cases ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
-| Phase 2: Specialist Extractors (Form, Image, PDF) | `VeriClaim/engine/` | Planned | Emit `EvidenceStore`-compliant `ev-*` entries |
-| Phase 3: Contract RAG, Fraud & Consistency | `VeriClaim/engine/` | Planned | Grounded citations (`ev-*` + `C-01..C-05`), explainable fraud signals |
-| Phase 4: Blind Arbitrator & Output Letter | `VeriClaim/engine/` | Planned | Reads `EvidenceStore` only + `citation_invalid` gate |
+| Phase 3 Test Dossiers & Suite | [`thirdphaseEvidence_TEST.py`](VeriClaim_implementation/TESTS/thirdphaseEvidence_TEST.py) | Done (15/15 OK) | 12 dossiers across 4 tiers + 3 schema/citation edge cases ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
+| Phase 4: Blind Arbitrator & Output Letter | `VeriClaim/engine/` | Planned | Reads validated `EvidenceStore` + verified clauses only + `citation_invalid` gate |
 
 ---
 

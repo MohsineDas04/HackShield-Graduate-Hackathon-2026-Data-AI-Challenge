@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-004",
+  "domain": "auto",
+  "declared_at": "2026-12-06T09:00:00Z",
+  "incident": {
+    "date": "2026-12-05",
+    "type": "collision",
+    "location": "Corner intersection Rue Atlas",
+    "description": "Front-left bumper corner scraped and cracked against a low metal bollard.",
+    "estimated_amount_eur": 1340
+  },
+  "policy": {
+    "policy_id": "POL-P3-004",
+    "product": "auto-premium",
+    "effective_from": "2025-12-01",
+    "effective_to": "2026-11-30",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-front-left-bumper.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

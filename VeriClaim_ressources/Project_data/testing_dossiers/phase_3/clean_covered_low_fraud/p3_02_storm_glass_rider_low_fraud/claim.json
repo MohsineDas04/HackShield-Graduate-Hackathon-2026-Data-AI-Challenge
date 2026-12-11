@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-002",
+  "domain": "auto",
+  "declared_at": "2026-12-06T10:20:00Z",
+  "incident": {
+    "date": "2026-12-05",
+    "type": "storm_glass",
+    "location": "Residence driveway - Lot 9",
+    "description": "Severe hailstorm shattered the rear windshield glass and chipped the rear glass edge; glass_rider endorsement active on policy.",
+    "estimated_amount_eur": 890
+  },
+  "policy": {
+    "policy_id": "POL-P3-002",
+    "product": "auto-premium-glass-rider",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "glass", "storm", "glass_rider"],
+    "deductible_eur": 150
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-rear-windshield.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

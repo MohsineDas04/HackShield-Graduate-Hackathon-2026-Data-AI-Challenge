@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-010",
+  "domain": "auto",
+  "declared_at": "2026-12-07T16:10:00Z",
+  "incident": {
+    "date": "2026-12-06",
+    "type": "collision",
+    "location": "Shopping street curb",
+    "description": "Rear bumper impact while parking; claimant estimates 4200 EUR in damages.",
+    "estimated_amount_eur": 4200
+  },
+  "policy": {
+    "policy_id": "POL-P3-010",
+    "product": "auto-standard",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-minor-scratch.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

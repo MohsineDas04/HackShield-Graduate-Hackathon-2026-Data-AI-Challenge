@@ -30,8 +30,8 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - `MODEL_policy.py` — `Policy`
 - `MODEL_classification.py` — zero-shot domain classification output
 - `MODEL_specialist.py` — `ImageAnalysis`, `DocumentAnalysis` (`RepairEstimate` alias), `AudioExtraction`, `AudioCrossCheck`, `AudioAnalysis`
-- `MODEL_clause.py` — contract clauses
-- `MODEL_evidence_store.py` — `EvidenceStore`, `EvidenceItem`, `FraudSummary`, `ConsistencySummary`
+- `MODEL_clause.py` — `ContractClause`, `RetrievedClause`, `PolicyChecks`, `ContractReasoningResult`
+- `MODEL_evidence_store.py` — `EvidenceStore`, `EvidenceItem`, `FraudSummary`, `FraudSignalDetail`, `FraudAnalysis`, `ConsistencyIssue`, `ConsistencySummary`, `ConsistencyAnalysis`
 - `MODEL_decision.py` — final arbitration decision output
 
 ---
@@ -53,6 +53,7 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 **Current files:**
 - `TOOL_file_reader.py` — `resolve_dossier_paths`, `read_readable_file`, `read_text_file`, `read_json_file`, `verify_attachments`, `encode_image_data_uri`, `extract_pdf_text` (`pypdf`), `render_pdf_pages_as_png_uris` (`pypdfium2`), `read_document_content`, `encode_audio_input`
 - `TOOL_llm.py` — `get_llm_config`, `call_llm_json` (env check + text/multimodal LiteLLM JSON call + Pydantic validation)
+- `TOOL_contract_rag.py` — `parse_contract_clauses`, `retrieve_clauses_bm25` (markdown clause chunker + local `rank_bm25` & rule-trigger retrieval)
 
 ---
 
@@ -73,7 +74,10 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 
 **Current files:**
 - `MID_dossier_validator.py` — `link_claim_policy` (inline or `policies.json` lookup), `validate_and_load_dossier` (schema + required fields + attachment checks)
-- `MID_evidence_builder.py` — `get_image_attachments`, `get_document_attachments`, `get_audio_attachments`, `detect_exclusion_keywords`, `cross_check_audio_claims`, `build_image_evidence`, `build_document_evidence`, `build_audio_evidence` (`ev-image-*`, `ev-doc-*`, `ev-audio-*`)
+- `MID_evidence_builder.py` — `get_*_attachments`, `detect_exclusion_keywords`, `expand_compatible_zones`, `cross_check_audio_claims`, `build_*_evidence` (`ev-form-*`, `ev-policy-*`, `ev-image-*`, `ev-doc-*`, `ev-audio-*`, `ev-contract-*`)
+- `MID_policy_gates.py` — `detect_declared_peril`, `is_peril_covered`, `check_coverage_date_window`, `check_exclusions`, `check_proof_sufficiency`, `detect_rule_trigger_clauses`, `verify_contract_citations`
+- `MID_fraud_rules.py` — `check_pre_incident_quote`, `check_amount_inflation`, `check_zone_contradiction`, `check_unrelated_or_stock_media`, `check_narrative_audio_conflict`, `check_repeat_claim_history`, `classify_fraud_risk_level`, `requires_fraud_review`
+- `MID_consistency_checks.py` — `check_temporal_alignment`, `check_spatial_and_severity_alignment`, `check_financial_alignment`, `check_completeness_and_media_quality`, `classify_consistency_status`, `assemble_and_validate_evidence_store`
 
 ---
 
@@ -95,6 +99,9 @@ models/  <--  tools/  <--  middleware/  <--  engine/
 - `PHASE_2_image_analysis.py` — `analyze_single_image`, `run_image_analysis` (Phase 2 Step 1: objective per-image analysis without claim/quote leakage -> `ev-image-*` items)
 - `PHASE_2_pdf_extraction.py` — `analyze_single_document`, `run_document_analysis` (Phase 2 Step 2: `pypdf` / `.txt` text extraction + scanned-PDF PNG fallback -> `ev-doc-*` items)
 - `PHASE_2_audio_analysis.py` — `extract_audio_claims`, `analyze_single_audio`, `run_audio_analysis` (Phase 2 Step 3: `input_audio` EN/FR transcription + Python cross-check vs form/docs/images -> `ev-audio-*` items)
+- `PHASE_3_contract_reasoning.py` — `run_contract_reasoning` (Phase 3 Step 1: BM25 contract retrieval, deterministic policy gates `C-01`..`C-05`/`C-13`, citation verification)
+- `PHASE_3_fraud_scoring.py` — `run_fraud_scoring` (Phase 3 Step 2: weighted deterministic fraud scoring aligned with `C-04` and `EvidenceStore.fraud` projection)
+- `PHASE_3_consistency_check.py` — `run_consistency_check`, `build_validated_evidence_store` (Phase 3 Step 3: global cross-modal audit, `EvidenceStore.consistency` projection, and JSON Schema validation against `evidence-store.schema.json`)
 - `ENGINE_runner.py` — `run_pipeline` (main deterministic runner + CLI entry point)
 
 ---

@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-001",
+  "domain": "auto",
+  "declared_at": "2026-12-04T09:15:00Z",
+  "incident": {
+    "date": "2026-12-03",
+    "type": "collision",
+    "location": "Supermarket Carrefour parking - Zone B",
+    "description": "Low-speed backing collision with a concrete pillar; moderate scrapes and dent on the rear-left bumper corner and taillight housing.",
+    "estimated_amount_eur": 1480
+  },
+  "policy": {
+    "policy_id": "POL-P3-001",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "glass"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-rear-left.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

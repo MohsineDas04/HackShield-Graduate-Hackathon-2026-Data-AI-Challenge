@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-008",
+  "domain": "auto",
+  "declared_at": "2026-12-08T10:15:00Z",
+  "incident": {
+    "date": "2026-12-07",
+    "type": "collision",
+    "location": "Unlit parking alley",
+    "description": "Side scrape along left door and mirror at night; submitted photo was taken in darkness and blurred.",
+    "estimated_amount_eur": 1250
+  },
+  "policy": {
+    "policy_id": "POL-P3-008",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 250
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-blurry-dark.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

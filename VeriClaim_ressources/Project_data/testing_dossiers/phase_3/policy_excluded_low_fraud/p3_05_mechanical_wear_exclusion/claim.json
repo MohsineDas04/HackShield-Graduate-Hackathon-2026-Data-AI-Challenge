@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P3-005",
+  "domain": "auto",
+  "declared_at": "2026-12-07T11:10:00Z",
+  "incident": {
+    "date": "2026-12-06",
+    "type": "mechanical_failure",
+    "location": "Highway service lane - km 18",
+    "description": "Sudden engine power loss and oil leak without any collision; garage confirmed timing chain wear and tear.",
+    "estimated_amount_eur": 2650
+  },
+  "policy": {
+    "policy_id": "POL-P3-005",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "glass"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "engine-leak-wear.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}
