@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-P2-010",
+  "domain": "auto",
+  "declared_at": "2026-12-10T18:00:00Z",
+  "incident": {
+    "date": "2026-12-09",
+    "location": "Boulevard exit curb",
+    "description": "Swung wide avoiding another car and struck a high granite curb; front-right alloy wheel cracked, tire torn, fender arch scraped, and suspension arm bent.",
+    "estimated_amount_eur": 2490
+  },
+  "policy": {
+    "policy_id": "POL-P2-010",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-wheel-suspension.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

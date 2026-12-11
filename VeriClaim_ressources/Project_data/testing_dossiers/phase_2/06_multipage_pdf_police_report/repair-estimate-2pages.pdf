@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 563 >>
+stream
+BT
+/F2 13 Tf
+50 765 Td
+(ZERKT0UNI CARROSSERIE - REPAIR ESTIMATE PAGE 1/2 \(SYNTHETIC\)) Tj
+/F1 10.5 Tf
+0 -26 Td
+(Estimate Reference: EST-P2-006) Tj
+0 -17 Td
+(Issue Date: 2026-12-09) Tj
+0 -17 Td
+(Claim Reference: CLM-P2-006) Tj
+0 -17 Td
+(Vehicle: White Sedan \(Model VC-S8, Synthetic\)) Tj
+0 -17 Td
+(Garage Address: Blvd Zerktouni, Workshop 12 \(Synthetic\)) Tj
+0 -17 Td
+(Inspection Summary: Severe rear-right quarter panel and taillight collision damage.) Tj
+0 -17 Td
+(Note: Itemized parts, labor breakdown, and final TTC total continue on Page 2.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 589 >>
+stream
+BT
+/F2 13 Tf
+50 765 Td
+(ZERKT0UNI CARROSSERIE - ITEMIZED BREAKDOWN PAGE 2/2) Tj
+/F1 10.5 Tf
+0 -26 Td
+(Damaged Zone: Rear-right quarter panel, rear-right taillight, rear bumper corner) Tj
+0 -17 Td
+(Line Items:) Tj
+0 -17 Td
+(  - Rear-right quarter panel cut, weld & replacement: 1950.00 EUR) Tj
+0 -17 Td
+(  - OEM rear-right LED taillight cluster & harness: 520.00 EUR) Tj
+0 -17 Td
+(  - Rear bumper corner repair & full rear blend paint: 890.00 EUR) Tj
+0 -17 Td
+(  - Structural pull & bodyshop labor \(16.0 hrs\): 960.00 EUR) Tj
+0 -17 Td
+0 -12 Td
+(Grand Total TTC: 4320.00 EUR) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000001016 00000 n 
+0000001152 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+1792
+%%EOF

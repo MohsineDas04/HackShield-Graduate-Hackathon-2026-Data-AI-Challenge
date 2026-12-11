@@ -1,0 +1,25 @@
+{
+  "claim_id": "CLM-P2-002",
+  "domain": "auto",
+  "declared_at": "2026-12-05T11:30:00Z",
+  "incident": {
+    "date": "2026-12-04",
+    "location": "Avenue Mohammed V - Intersection lane 2",
+    "description": "Side-swipe impact while changing lanes; front-left and rear-left doors scraped and dented. Front and rear bumpers intact.",
+    "estimated_amount_eur": 2680
+  },
+  "policy": {
+    "policy_id": "POL-P2-002",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-left-doors.jpg" },
+    { "type": "image", "path": "view-front-clear.jpg" },
+    { "type": "image", "path": "view-rear-clear.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

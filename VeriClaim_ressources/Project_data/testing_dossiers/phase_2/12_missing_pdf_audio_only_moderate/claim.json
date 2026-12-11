@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-P2-012",
+  "domain": "auto",
+  "declared_at": "2026-12-11T10:45:00Z",
+  "incident": {
+    "date": "2026-12-10",
+    "location": "Underground mall parking B1",
+    "description": "Side scrape against concrete pillar; moderate dent on front-right passenger door. No written quote yet.",
+    "estimated_amount_eur": 1400
+  },
+  "policy": {
+    "policy_id": "POL-P2-012",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage"],
+    "deductible_eur": 300
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-right-door.jpg" },
+    { "type": "audio", "path": "statement.mp3" }
+  ]
+}

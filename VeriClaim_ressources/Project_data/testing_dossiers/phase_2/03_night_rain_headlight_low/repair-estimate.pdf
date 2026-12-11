@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 676 >>
+stream
+BT
+/F2 13 Tf
+50 765 Td
+(LIGHTHOUSE AUTO SERVICE - REPAIR ESTIMATE \(SYNTHETIC MOCK\)) Tj
+/F1 10.5 Tf
+0 -26 Td
+(Estimate Reference: EST-P2-003) Tj
+0 -17 Td
+(Issue Date: 2026-12-07) Tj
+0 -17 Td
+(Claim Reference: CLM-P2-003) Tj
+0 -17 Td
+(Vehicle: Dark Charcoal Sedan \(Model VC-S3, Synthetic\)) Tj
+0 -17 Td
+(Damaged Zone: Front-left headlight assembly and front-left bumper corner) Tj
+0 -17 Td
+(Breakdown:) Tj
+0 -17 Td
+(  - OEM front-left halogen/LED headlight assembly: 410.00 EUR) Tj
+0 -17 Td
+(  - Bumper corner spot buffing & touch-up: 160.00 EUR) Tj
+0 -17 Td
+(  - Electrical alignment & labor \(2.0 hrs\): 120.00 EUR) Tj
+0 -17 Td
+(Total Amount TTC: 690.00 EUR) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1123
+%%EOF

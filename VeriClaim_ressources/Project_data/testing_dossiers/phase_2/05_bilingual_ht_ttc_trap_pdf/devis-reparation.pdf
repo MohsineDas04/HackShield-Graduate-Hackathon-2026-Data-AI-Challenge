@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 810 >>
+stream
+BT
+/F2 13 Tf
+50 765 Td
+(GARAGE HASSAN II - DEVIS DE REPARATION \(SYNTHETIC MOCK\)) Tj
+/F1 10.5 Tf
+0 -26 Td
+(Numero de devis: DEV-P2-005) Tj
+0 -17 Td
+(Date du devis: 2026-12-08) Tj
+0 -17 Td
+(Dossier sinistre: CLM-P2-005) Tj
+0 -17 Td
+(Vehicule: Berline VC-S7 \(Synthetique\)) Tj
+0 -17 Td
+(Zone endommagee: Aile avant droite et retroviseur passager droit) Tj
+0 -17 Td
+(Detail des travaux:) Tj
+0 -17 Td
+(  - Remplacement retroviseur droit electrique chauffant: 420.00 EUR HT) Tj
+0 -17 Td
+(  - Debosselage et peinture aile avant droite: 530.00 EUR HT) Tj
+0 -17 Td
+(  - Main d oeuvre carrosserie et peinture \(4.0 hrs\): 250.00 EUR HT) Tj
+0 -17 Td
+0 -12 Td
+(Sous-total Hors Taxes \(Total HT\): 1200.00 EUR) Tj
+0 -17 Td
+(TVA \(20%\): 240.00 EUR) Tj
+0 -17 Td
+(Net a payer TTC \(Total TTC\): 1440.00 EUR) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000260 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1257
+%%EOF

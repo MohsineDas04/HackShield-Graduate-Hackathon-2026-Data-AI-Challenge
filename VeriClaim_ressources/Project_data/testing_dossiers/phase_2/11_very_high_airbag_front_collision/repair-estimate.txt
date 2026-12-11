@@ -1,0 +1,12 @@
+GARAGE CENTRALE CARROSSERIE - TEXT REPAIR ESTIMATE (SYNTHETIC MOCK)
+Estimate Reference: EST-P2-011
+Issue Date: 2026-12-11
+Claim Reference: CLM-P2-011
+Vehicle: Red Sedan (Model VC-S5, Synthetic)
+Damaged Zone: Front hood, front bumper, grille, right headlight, radiator support, driver airbag
+Breakdown:
+- Hood, bumper assembly, reinforcement bar & grille: 3100.00 EUR
+- Right LED headlight & radiator support: 1550.00 EUR
+- Driver airbag module, clockspring & SRS control reset: 1550.00 EUR
+- Paint & bodyshop labor (30.0 hrs): 1950.00 EUR
+Total Amount TTC: 8150.00 EUR

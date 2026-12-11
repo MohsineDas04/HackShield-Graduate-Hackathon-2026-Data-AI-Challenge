@@ -1,0 +1,24 @@
+{
+  "claim_id": "CLM-P2-005",
+  "domain": "auto",
+  "declared_at": "2026-12-09T14:20:00Z",
+  "incident": {
+    "date": "2026-12-08",
+    "location": "Rond-point Hassan II - Rabat",
+    "description": "Accrochage lateral droit en changeant de voie : aile avant droite rayee et retroviseur droit casse.",
+    "estimated_amount_eur": 1440
+  },
+  "policy": {
+    "policy_id": "POL-P2-005",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": ["collision_damage", "glass"],
+    "deductible_eur": 200
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-side-mirror.jpg" },
+    { "type": "pdf", "path": "devis-reparation.pdf" },
+    { "type": "audio", "path": "declaration-audio.mp3" }
+  ]
+}
