@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-MOCK-005",
+  "domain": "auto",
+  "declared_at": "2026-12-09T09:10:00Z",
+  "incident": {
+    "date": "2026-12-08",
+    "location": "National Road N1 - intersection km 14",
+    "description": "High-speed front impact against a barrier; crumpled hood, shattered right headlight, detached bumper, and deployed airbag.",
+    "estimated_amount_eur": 7400
+  },
+  "policy": {
+    "policy_id": "POL-MOCK-005",
+    "product": "auto-basic",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": "third_party_liability",
+    "deductible_eur": 0
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-front-crash.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

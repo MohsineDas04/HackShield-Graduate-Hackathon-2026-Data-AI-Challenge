@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-MOCK-001",
+  "domain": "auto",
+  "declared_at": "2026-12-03T10:15:00Z",
+  "incident": {
+    "date": "2026-12-02",
+    "location": "Supermarket parking lot - North exit",
+    "description": "Rear-end bump while reversing out of a parking space; dent and scuffing on the rear bumper.",
+    "estimated_amount_eur": 1150
+  },
+  "policy": {
+    "policy_id": "POL-MOCK-001",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": "collision_damage",
+    "deductible_eur": 250
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-rear-bumper.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

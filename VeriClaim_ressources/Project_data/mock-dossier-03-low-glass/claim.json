@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-MOCK-003",
+  "domain": "auto",
+  "declared_at": "2026-12-07T08:45:00Z",
+  "incident": {
+    "date": "2026-12-06",
+    "location": "Ring road N2 - near exit 7",
+    "description": "Stone kicked up by a truck ahead caused a chip and spreading crack on the front windshield.",
+    "estimated_amount_eur": 420
+  },
+  "policy": {
+    "policy_id": "POL-MOCK-003",
+    "product": "auto-premium",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "coverage": "glass",
+    "deductible_eur": 100
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-windshield.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}

@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 798 >>
+stream
+BT
+/F2 13 Tf
+50 765 Td
+(CLEARVIEW AUTO GLASS - REPAIR ESTIMATE \(SYNTHETIC MOCK\)) Tj
+/F1 10.5 Tf
+0 -26 Td
+(Document Type: Official Glass Repair Estimate \(Synthetic Test Data\)) Tj
+0 -17 Td
+(Estimate Reference: EST-MOCK-2026-112) Tj
+0 -17 Td
+(Issue Date: 2026-12-07) Tj
+0 -17 Td
+(Claim Reference: CLM-MOCK-003) Tj
+0 -17 Td
+(Vehicle: Compact Car \(Model VC-C1, Synthetic\)) Tj
+0 -17 Td
+0 -12 Td
+(Damaged Zone: Front windshield \(passenger-side impact chip and crack\)) Tj
+0 -17 Td
+0 -12 Td
+(Breakdown:) Tj
+0 -17 Td
+(  - OEM acoustic laminated front windshield: 270.00 EUR) Tj
+0 -17 Td
+(  - Urethane adhesive kit & rain sensor gel pad: 55.00 EUR) Tj
+0 -17 Td
+(  - Installation & ADAS camera calibration labor \(1.5 hrs\): 95.00 EUR) Tj
+0 -17 Td
+0 -12 Td
+(Total Amount TTC: 420.00 EUR) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1245
+%%EOF

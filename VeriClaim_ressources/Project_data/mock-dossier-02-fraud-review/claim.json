@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-MOCK-002",
+  "domain": "auto",
+  "declared_at": "2026-12-06T14:40:00Z",
+  "incident": {
+    "date": "2026-12-05",
+    "location": "Highway A1 - km 42",
+    "description": "Severe rear-end collision at highway exit; trunk and rear bumper heavily crushed.",
+    "estimated_amount_eur": 4800
+  },
+  "policy": {
+    "policy_id": "POL-MOCK-002",
+    "product": "auto-standard",
+    "effective_from": "2026-05-01",
+    "effective_to": "2026-12-31",
+    "coverage": "collision_damage",
+    "deductible_eur": 500
+  },
+  "attachments": [
+    { "type": "image", "path": "damage-front-left.jpg" },
+    { "type": "pdf", "path": "repair-estimate.pdf" }
+  ]
+}
