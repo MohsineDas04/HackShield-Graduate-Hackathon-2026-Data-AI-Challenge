@@ -81,6 +81,6 @@ Thumbs.db
 # Graphify
 graphify-out/
 
-# Runtime API uploads & index
-results/_uploads/
-results/_index.json
+# Runtime API uploads, index & generated claim result bundles
+results/*
+!results/.gitkeep

@@ -65,5 +65,6 @@ graph:
 	uv run graphify update .
 
 clean:
-	rm -rf VeriClaim/frontend/.next results/_uploads results/_index.json
+	rm -rf VeriClaim/frontend/.next results/*
+	touch results/.gitkeep
 	find VeriClaim -type d -name "__pycache__" -exec rm -rf {} +
