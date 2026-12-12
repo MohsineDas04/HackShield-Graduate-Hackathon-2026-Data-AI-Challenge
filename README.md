@@ -1,209 +1,199 @@
 # VeriClaim — Multimodal Insurance Claim Verification & Arbitration
 
-**VeriClaim** is an AI engineering prototype for triaging and arbitrating automotive insurance claims. Given a claim dossier (structured form data, damage photos, repair estimates/documents, and optional audio), the system extracts structured findings into a typed `EvidenceStore`, cross-checks contract clauses and fraud signals, and produces a verifiable coverage decision, risk score, and settlement draft—or routes ambiguous/high-risk cases to human review.
-
-> **Living Document Notice:** This `README.md` is the central entry point for the repository. As new phases, modules, tests, and docs are added, extend the relevant tables and sections below rather than duplicating detailed specs here.
+**VeriClaim** is an end-to-end AI system for triaging, verifying, and arbitrating automotive insurance claim dossiers. Given a claim folder (`claim.json`, damage photos, repair estimates/documents, and optional voice statements), VeriClaim extracts structured multimodal evidence into a typed `EvidenceStore`, cross-checks policy clauses and fraud signals, and produces a fully cited coverage decision and policyholder letter—or routes ambiguous and high-risk dossiers to specialist review.
 
 ---
 
-## 1. Codebase Architecture (4-Pillar Workspace)
+## 1. How It Works (4-Phase Pipeline)
 
-The repository is organized into **four top-level directories**, separating the core application, system architecture docs, standalone test scripts, and hackathon reference data:
-
-```text
-.
-├── VeriClaim/                                  # Core application package (models -> tools -> middleware -> engine)
-│   ├── models/                                 # Pydantic schemas (Claim, Policy, Classification, Specialist, Clause, EvidenceStore, Decision)
-│   ├── tools/                                  # Bulletproof reusable I/O, BM25 RAG & LLM wrappers (TOOL_file_reader, TOOL_llm, TOOL_contract_rag)
-│   ├── middleware/                             # Validation, linking & rules (MID_dossier_validator, MID_evidence_builder, MID_policy_gates, MID_fraud_rules, MID_consistency_checks, MID_arbitration_guardrails)
-│   ├── engine/                                 # Pipeline phases 1–4 & main runner (PHASE_1_*, PHASE_2_*, PHASE_3_*, PHASE_4_*, ENGINE_runner)
-│   ├── backend/                                # FastAPI REST server, upload/job manager & Uvicorn launcher (app, job_manager, schemas, run_server)
-│   └── frontend/                               # Next.js + TailwindCSS web app (Upload -> 4-step Waiting -> Clean Results & localStorage Dashboard)
-├── VeriClaim_architecture/                     # Architecture specs, data analysis & test docs
-│   ├── data_demonstartion.md                   # Detailed breakdown of starter datasets, schemas & edge cases
-│   ├── dirs_specifications.md                  # Folder specs & dependency rules inside VeriClaim/
-│   ├── tests_demonstration.md                  # Phase-by-phase testing dossier guide (Phase 1, 2 & 3 suites)
-│   └── projectArchitecture.tldr                # Visual architecture diagram
-├── VeriClaim_implementation/                   # Standalone smoke & integration test scripts
-│   └── TESTS/
-│       ├── chatCompletion_TEST.py              # LiteLLM connectivity smoke test
-│       ├── imageAnalysis_TEST.py               # Vision model structured damage test
-│       ├── zeroshotClassifier_TEST.py          # Zero-shot classifier prototype test
-│       ├── phaseingestionClassification_TEST.py# Full Phase 1 suite across all 16 healthy & corrupted dossiers
-│       ├── filesAnalyses_TEST.py               # Phase 2 multimodal analyzer test script
-│       ├── thirdphaseEvidence_TEST.py          # Full Phase 3 stress suite (12 dossiers + edge cases + schema validation)
-│       └── fourthphaseDecision_TEST.py         # Full Phase 4 stress suite (12 dossiers + blind/citation/letter guards + bundles)
-├── results/                                    # Generated per-claim bundles (evidence_store.json, decision.json, settlement_letter.txt, metrics.json)
-├── VeriClaim_ressources/                       # Hackathon starter kit, contracts, datasets & evaluation rules
-│   ├── Project_contracts/
-│   │   └── evidence-store.schema.json
-│   ├── Project_requirements/
-│   │   ├── ARCHITECTURE.md
-│   │   ├── BRIEF.md
-│   │   ├── README.md                           # Original hackathon starter README
-│   │   ├── RESULTS_EXPECTATIONS.md
-│   │   └── Sinistres_Fraude_VeriClaim_Fiche_Projet_Hackathon 1 1.docx
-│   └── Project_data/
-│       ├── testing_dossiers/
-│       │   ├── phase_1/                        # 8 healthy + 8 corrupted standardized test dossiers
-│       │   ├── phase_2/                        # 12 multimodal test dossiers (images, PDFs/TXT, audio)
-│       │   ├── phase_3/                        # 12 policy, coherence & fraud dossiers + auto-policy-extended.md
-│       │   └── phase_4/                        # 12 blind arbitration, payout math & letter-drafting dossiers
-│       ├── sample-claim/                       # CLM-DEMO-001 end-to-end synthetic dossier
-│       ├── synthetic-dataset/                  # CLM-SYN-001..004 labeled test pack + policies + clauses
-│       ├── vehide/                             # Download instructions for Kaggle VehiDE (~13.9k photos)
-│       ├── COLLABORATION.md
-│       ├── DATASETS.md
-│       ├── EVALUATION.md
-│       ├── EVALUATOR_GUIDE.md
-│       └── SUBMISSION.md
-├── .env.example                                # Environment variable template (LLM, Supabase, Langfuse)
-├── .gitignore
-├── Makefile                                    # One-command runner for install, full-stack dev, builds, tests & graphify
-└── pyproject.toml                              # Python >=3.10 dependencies & project config
-```
-
-### Purpose of Each Directory & Scaling Rules
-
-| Directory | Responsibility | What Goes Here as the Project Grows |
-| :--- | :--- | :--- |
-| **`VeriClaim/`** | **Core Application (`models` <-- `tools` <-- `middleware` <-- `engine`)** | All production Python modules following [`dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md): `MODEL_*.py`, `TOOL_*.py`, `MID_*.py`, `PHASE_*.py`, and `ENGINE_runner.py`. |
-| **`VeriClaim_architecture/`** | **Design, Data & Test Specs** | Architecture diagrams, directory specs, data breakdowns, and phase test catalogs (`tests_demonstration.md`). |
-| **`VeriClaim_implementation/`** | **Test Scripts & Prototypes** | `<feature>_TEST.py` validation scripts and integration test suites under `TESTS/`. |
-| **`VeriClaim_ressources/`** | **Reference Kit & Test Data** | Official hackathon requirements, JSON contracts, evaluation rubrics, synthetic datasets, and phase-grouped `testing_dossiers/`. |
-
-> **Scalability Convention:** Keep `VeriClaim/` strictly layered (`models/` <-- `tools/` <-- `middleware/` <-- `engine/`), communicate via Pydantic models aligned with [`evidence-store.schema.json`](VeriClaim_ressources/Project_contracts/evidence-store.schema.json), and add corresponding test dossiers under `testing_dossiers/phase_<n>/`.
-
----
-
-## 2. System Pipeline Architecture
-
-At runtime, VeriClaim follows a **deterministic orchestration + blind arbitrator** pattern (see [`VeriClaim_ressources/Project_requirements/ARCHITECTURE.md`](VeriClaim_ressources/Project_requirements/ARCHITECTURE.md)):
+VeriClaim uses **deterministic Python orchestration** paired with a **Blind Arbitrator**: specialists extract atomic `ev-*` evidence from raw attachments, while the final arbitration stage reads only the audited `EvidenceStore` and retrieved policy clauses (`C-*`)—never raw files.
 
 ```mermaid
 flowchart TD
-    A["Incoming Claim Dossier (JSON + Attachments)"] --> B["Phase 1: Validation, Policy Link & Zero-Shot Classification"]
-    B --> C["Deterministic Orchestrator (Code, not LLM)"]
-    C --> D1["Form Specialist"]
-    C --> D2["Vision Specialist"]
-    C --> D3["Document / PDF Specialist"]
-    C --> D4["Audio Specialist (optional)"]
-    D1 & D2 & D3 & D4 --> E["Validated EvidenceStore (Typed Boundary)"]
-    E --> F1["Contract Reasoner (RAG + Clause Citations)"]
-    E --> F2["Fraud Aggregator (Explainable Signals)"]
-    F1 & F2 --> G["Consistency Auditor"]
-    G --> H["Blind Arbitrator (Reads EvidenceStore ONLY)"]
-    H --> I{"Citation & Schema Validator"}
-    I -- "Invalid ID" --> J["Reject & Regenerate / Flag citation_invalid"]
-    I -- "Valid" --> K["Decision / Human Review / Fraud Review + Output Letter"]
+    A["Incoming Claim Dossier (claim.json + Photos + PDF/TXT + Audio)"] --> B["Phase 1: Validation, Policy Link & Domain Classification"]
+    B --> C["Phase 2: Multimodal Specialists (Vision, Document/PDF, Audio)"]
+    C --> D["Phase 3: Policy Clause RAG (C-01..C-13), Fraud Scoring & Cross-Modal Consistency"]
+    D --> E["Validated EvidenceStore (Typed Boundary)"]
+    E --> F["Phase 4: Blind Arbitrator (Reads EvidenceStore & C-* Clauses ONLY)"]
+    F --> G{"Citation & Payout Guardrail"}
+    G -- "Ungrounded ID" --> H["Auto-Retry (x2) / Fallback to Human Review"]
+    G -- "Verified" --> I["decision.json + settlement_letter.txt + metrics.json"]
 ```
 
-### Non-Negotiable Architectural Principles
-1. **Code-Driven Orchestration:** Control flow, retries, routing, and failure states are deterministic Python code—never delegated to an LLM.
-2. **Strict `EvidenceStore` Boundary:** Specialists process raw files (`form`, `image`, `pdf`, `audio`, `contract`) and emit atomic `ev-*` claims into the `EvidenceStore`. **The Arbitrator never accesses raw files.**
-3. **Zero Ungrounded Citations:** Every decision claim must cite an existing `evidence_id` (`^ev-[a-z0-9-]+$`) or contract clause ID (`C-01`..`C-05`). Invalid citations must fail loudly (`citation_invalid`).
-4. **Explicit Failure & Routing States:** `invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, and `needs_human_review`.
-5. **Human-in-the-Loop for Ambiguity & Fraud:** Missing evidence (`C-03`) routes to `human_review`; material contradictions (`C-04`) raise fraud signals and route to `fraud_review`—never an automatic accusation of fraud.
+### Pipeline Stages
+1. **Phase 1 — Ingestion & Classification:** Validates `claim.json` syntax, required fields, attachment accessibility, and policy lookup (inline `policy` or `policies.json`), then classifies the claim domain (`auto`, `habitation`, `health`, `liability`) with zero-shot reasoning.
+2. **Phase 2 — Multimodal Evidence Extraction:**
+   - **Vision (`ev-image-*`):** Analyzes each damage photo (`.jpg`, `.jpeg`, `.png`, `.svg` rasterized to PNG) objectively—without seeing the claimed amount—to identify damaged zones, severity, visual cost estimate, and image quality.
+   - **Documents (`ev-doc-*`):** Extracts structured fields from PDFs (`pypdf`, with scanned-page vision fallback) and `.txt` quotes (issuer, quote date, damaged zones, total EUR amount, exclusion keywords).
+   - **Audio (`ev-audio-*`, optional):** Transcribes French/English claimant statements and cross-checks spoken dates, zones, causes, and amounts against the form, documents, and photos.
+3. **Phase 3 — Policy, Fraud & Consistency:**
+   - **Contract Retrieval & Gates:** Retrieves relevant policy clauses (`C-01`–`C-05` core and `C-06`–`C-13` extended) via local BM25 + deterministic rules and checks coverage dates, perils, exclusions, and proof sufficiency.
+   - **Explainable Fraud Scoring:** Computes a transparent `0.0–1.0` risk score across weighted anomaly rules (pre-incident quote, amount inflation, zone contradiction, stock/intact media, audio narrative conflict).
+   - **Global Consistency Audit:** Classifies the dossier as `consistent`, `ambiguous`, or `inconsistent` and validates the full `EvidenceStore` against [`evidence-store.schema.json`](VeriClaim_ressources/Project_contracts/evidence-store.schema.json).
+4. **Phase 4 — Blind Arbitration & Settlement Letter:**
+   - **Traceable Decision (`decision.json`):** Issues `covered`, `not_covered`, or `undetermined` with routing (`automatic`, `human_review`, `fraud_review`), deterministic C-05 deductible math, and strict `ev-*` / `C-*` citation guardrails (up to 2 retries before `citation_invalid` fallback).
+   - **Policyholder Letter (`settlement_letter.txt`):** Drafts a tailored approval, denial, or pending-review letter (omitting internal fraud labels when routed to `fraud_review`) verified against `decision.json`.
 
 ---
 
-## 3. Getting Started
+## 2. Quick Start — Run End-to-End
 
 ### Prerequisites
-- **Python `>= 3.10`**
-- [`uv`](https://docs.astral.sh/uv/) (recommended) or `pip`
-- An API key for your configured LLM provider (LiteLLM compatible)
+- **Python `>= 3.10`** and [`uv`](https://docs.astral.sh/uv/)
+- **Node.js `>= 20`** and `npm`
+- **`make`** (GNU Make)
+- An API key for a LiteLLM-compatible multimodal model (default: Gemini)
 
-### Setup & Run
+### Step 1 — Install Dependencies
+Install both Python backend/pipeline packages and Next.js frontend packages in one command:
 
-1. **Switch to your working branch** (do not push directly to `main`):
-   ```bash
-   git checkout -b <your-branch-name>
-   ```
+```bash
+make install
+```
 
-2. **Install dependencies:**
-   ```bash
-   uv sync
-   ```
+### Step 2 — Configure Environment Variables
+Create your local `.env` from the template:
 
-3. **Configure environment variables:**
-   ```bash
-   cp .env.example .env
-   ```
-   Fill in `.env` (never commit `.env` to Git):
-   - `LLM_API_KEY` — API key for the LLM provider
-   - `LLM_MODEL` — LiteLLM model ID (defaults to `gemini/gemini-4-hydrogen`)
-   - `SUPABASE_URL`, `SUPABASE_ANON_KEY` — *(optional)* persistence
-   - `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` — *(optional)* LLMOps tracing
+```bash
+cp .env.example .env
+```
 
-4. **Run everything with `Makefile` (recommended) or direct commands:**
-   ```bash
-   # See all available targets
-   make help
+Open `.env` and set your LLM credentials:
 
-   # Install both Python (uv) and Next.js (npm) dependencies
-   make install
+```env
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gemini/gemini-4-hydrogen
+```
 
-   # Start FastAPI (:8000) + Next.js (:3000) together (Upload at /, Dashboard at /dashboard)
-   make dev
+> `LLM_MODEL` is optional and defaults to `gemini/gemini-4-hydrogen`. `SUPABASE_*` and `LANGFUSE_*` in `.env.example` are optional.
+> The frontend automatically connects to `http://localhost:8000` (override with `NEXT_PUBLIC_API_URL` inside `VeriClaim/frontend/.env.local` if needed).
 
-   # Or start backend & frontend separately
-   make backend
-   make frontend
+### Step 3 — Launch the Full Application (Backend + Frontend)
+Start the FastAPI server (`:8000`) and the Next.js web interface (`:3000`) together:
 
-   # Run a single dossier through the CLI pipeline (writes results/<claim_id>/)
-   make run DOSSIER=VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
+```bash
+make dev
+```
 
-   # Run Phase 1, 3 & 4 automated stress suites
-   make test-p1
-   make test-p3
-   make test-p4
-   ```
+Once running, open:
+- **Web App (Upload & Verification):** `http://localhost:3000`
+- **Dossier Dashboard (`localStorage` + Saved Runs):** `http://localhost:3000/dashboard`
+- **FastAPI Interactive API Docs (Swagger):** `http://localhost:8000/docs`
+
+Press `Ctrl+C` in the terminal to stop both servers cleanly.
 
 ---
 
-## 4. Roadmap & Component Registry
+## 3. Using the Web Application End-to-End
 
-| Component | Location | Status | Notes |
-| :--- | :--- | :--- | :--- |
-| Data & Schema Analysis | [`VeriClaim_architecture/data_demonstartion.md`](VeriClaim_architecture/data_demonstartion.md) | Done | Starter datasets, schemas & edge cases |
-| Directory & Layer Specs | [`VeriClaim_architecture/dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md) | Done | `models` / `tools` / `middleware` / `engine` conventions |
-| Pydantic Data Models | [`VeriClaim/models/`](VeriClaim/models/) | Done | `Claim`, `Policy`, `DomainClassification`, `EvidenceStore`, `DecisionOutcome`, `Specialist`, `Clause` |
-| Reusable File & LLM Tools | [`VeriClaim/tools/`](VeriClaim/tools/) | Done | Bulletproof file/JSON reader + LiteLLM JSON wrapper |
-| Phase 1: Ingestion & Classification | [`PHASE_1_ingestion_classification.py`](VeriClaim/engine/PHASE_1_ingestion_classification.py) | Done | File/schema checks, policy link (`MID_dossier_validator`), zero-shot domain classification |
-| Phase 2: Multimodal Specialists (Image, PDF, Audio) | [`PHASE_2_image_analysis.py`](VeriClaim/engine/PHASE_2_image_analysis.py), [`PHASE_2_pdf_extraction.py`](VeriClaim/engine/PHASE_2_pdf_extraction.py), [`PHASE_2_audio_analysis.py`](VeriClaim/engine/PHASE_2_audio_analysis.py) | Done | Objective vision (+ `.svg`->PNG), `pypdf`/`.txt` + scanned fallback, EN/FR audio + Python cross-check (`MID_evidence_builder`) |
-| Phase 3: Contract RAG, Fraud & Consistency | [`PHASE_3_contract_reasoning.py`](VeriClaim/engine/PHASE_3_contract_reasoning.py), [`PHASE_3_fraud_scoring.py`](VeriClaim/engine/PHASE_3_fraud_scoring.py), [`PHASE_3_consistency_check.py`](VeriClaim/engine/PHASE_3_consistency_check.py) | Done | BM25 retrieval + `C-01`..`C-13` gates, weighted fraud scoring, cross-modal consistency & `evidence-store.schema.json` validation |
-| Engine Runner | [`ENGINE_runner.py`](VeriClaim/engine/ENGINE_runner.py) | Done (Phases 1–4) | Deterministic CLI & pipeline entrypoint outputting `results/<claim_id>/` (`evidence_store.json`, `decision.json`, `settlement_letter.txt`, `metrics.json`) |
-| Phase 1 Test Dossiers & Suite | [`phaseingestionClassification_TEST.py`](VeriClaim_implementation/TESTS/phaseingestionClassification_TEST.py) | Done (19/19 OK) | 8 healthy + 8 corrupted dossiers + extra edge cases ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
-| Phase 3 Test Dossiers & Suite | [`thirdphaseEvidence_TEST.py`](VeriClaim_implementation/TESTS/thirdphaseEvidence_TEST.py) | Done (15/15 OK) | 12 dossiers across 4 tiers + 3 schema/citation edge cases ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
-| Phase 4 Step 1: Blind Arbitration (`decision.json`) | [`PHASE_4_arbitration.py`](VeriClaim/engine/PHASE_4_arbitration.py) | Done | Strict `EvidenceStore` + `C-*` isolation, 2-retry `citation_invalid` guardrail, deterministic payout math |
-| Phase 4 Step 2: Settlement / Review Letter Drafting | [`PHASE_4_letter_drafting.py`](VeriClaim/engine/PHASE_4_letter_drafting.py) | Done | Bilingual policyholder letter synchronized with verdict/payout & run bundle persistence |
-| Phase 4 Test Dossiers & Suite | [`fourthphaseDecision_TEST.py`](VeriClaim_implementation/TESTS/fourthphaseDecision_TEST.py) | Done (16/16 OK) | 12 dossiers across 4 tiers + 4 guardrail/retry checks + `results/<claim_id>/` bundle verification ([`tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)) |
-| FastAPI Backend API Server | [`VeriClaim/backend/`](VeriClaim/backend/app.py) | Done | Upload/sample async jobs, live phase polling, media file serving, `results/` runs & human review endpoints |
-| Next.js + TailwindCSS Frontend & Dashboard | [`VeriClaim/frontend/`](VeriClaim/frontend/src/app/page.tsx) | Done | Dual folder/file upload, 4-step waiting tracker, clean results page with image lightbox & report download, plus `localStorage` Dashboard (`/dashboard`) |
-| Project Makefile | [`Makefile`](Makefile) | Done | Unified targets (`make install`, `make dev`, `make backend`, `make frontend`, `make run`, `make test-p1..p4`, `make build`, `make graph`) |
+1. **Upload a Claim Dossier (`/`):**
+   - **Folder Upload:** Drop or select an entire claim folder (`claim.json` + attachments) — analysis starts immediately.
+   - **File-by-File Upload:** Add files one at a time (`claim.json`, photos, repair quote PDF/TXT, optional audio), review the staged list, add more files if needed, and click **Analyze dossier**.
+   - **Sample Dossiers:** Click **Try sample dossier** to run any of the built-in test dossiers with one click.
+2. **Live 4-Stage Progress (`/waiting/<jobId>`):**
+   - Tracks real-time pipeline execution through **Validation → Analyzing → Arbitration → Preparing Results**, then automatically opens the results report.
+3. **Verification Report (`/results/<jobId>`):**
+   - Displays the coverage verdict (`covered`, `not_covered`, `undetermined`), routing (`automatic`, `human_review`, `fraud_review`), payout calculation, fraud score & signals, consistency checks, and cited evidence (`ev-*`) and clauses (`C-*`).
+   - Browse attached damage photos (with full-screen lightbox), repair quotes, and audio files directly in the page.
+   - Read or download the generated **Settlement / Review Letter** and the full structured report (`decision.json`, `evidence_store.json`, `settlement_letter.txt`, `metrics.json`).
+   - Submit an optional **Human Adjuster Sign-Off** (`approve`, `deny`, or `escalate_fraud`) for cases under review.
+4. **Dossier Dashboard (`/dashboard`):**
+   - Displays all dossiers you uploaded (stored in browser `localStorage` with shared file lists and outcomes) alongside completed backend runs, with KPI summary cards, search, filters, and direct links back to each report.
 
 ---
 
-## 5. Key Documentation Index
+## 4. Running via CLI & Testing Suites
 
-- **Directory Specifications:** [`VeriClaim_architecture/dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md)
-- **Test Dossiers Catalog:** [`VeriClaim_architecture/tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)
-- **Data & Edge-Case Analysis:** [`VeriClaim_architecture/data_demonstartion.md`](VeriClaim_architecture/data_demonstartion.md)
-- **Project Brief & Ambition Levels:** [`VeriClaim_ressources/Project_requirements/BRIEF.md`](VeriClaim_ressources/Project_requirements/BRIEF.md)
-- **Reference Pipeline Architecture:** [`VeriClaim_ressources/Project_requirements/ARCHITECTURE.md`](VeriClaim_ressources/Project_requirements/ARCHITECTURE.md)
+### Run a Single Dossier from the Command Line
+Execute all 4 phases directly on any dossier folder and write the output bundle to `results/<claim_id>/`:
+
+```bash
+make run DOSSIER=VeriClaim_ressources/Project_data/testing_dossiers/phase_4/covered_settlement_letters/p4_01_standard_payout_settlement_en
+```
+
+You can also pass a custom policy contract markdown file:
+
+```bash
+make run DOSSIER=<path/to/dossier> CONTRACT=<path/to/policy.md>
+```
+
+Each completed run saves four files under `results/<claim_id>/`:
+- `evidence_store.json` — Validated multimodal `EvidenceStore` (Phases 1–3)
+- `decision.json` — Traceable blind arbitration verdict, routing, payout, and citations (Phase 4)
+- `settlement_letter.txt` — Ready-to-send policyholder communication (Phase 4)
+- `metrics.json` — Execution summary, latency, routing, and guardrail telemetry
+
+### Run the Automated Test Suites
+```bash
+make test-p1     # Phase 1: Ingestion & zero-shot classification (19 checks)
+make test-p2     # Phase 2: Multimodal vision, PDF & audio extraction
+make test-p3     # Phase 3: Contract RAG, fraud scoring & consistency (15 checks)
+make test-p4     # Phase 4: Blind arbitration, guardrails & letter drafting (16 checks)
+make test-all    # Run Phase 1, Phase 3 & Phase 4 suites sequentially
+```
+
+### All Available `Makefile` Commands
+| Command | Description |
+| :--- | :--- |
+| `make help` | List all available commands |
+| `make install` | Install Python (`uv sync`) and frontend (`npm install`) dependencies |
+| `make dev` | Start FastAPI (`:8000`) and Next.js (`:3000`) together |
+| `make backend` | Start FastAPI server only on `http://localhost:8000` |
+| `make frontend` | Start Next.js dev server only on `http://localhost:3000` |
+| `make build` | Build the production Next.js frontend bundle |
+| `make lint` | Run ESLint on the Next.js frontend |
+| `make run DOSSIER=<path>` | Run the full 4-phase CLI pipeline on a dossier |
+| `make test-p1` / `test-p2` / `test-p3` / `test-p4` | Run individual phase test suites |
+| `make test-all` | Run Phase 1, Phase 3, and Phase 4 suites sequentially |
+| `make clean` | Clear Next.js build cache, Python caches, and generated `results/` runs |
+
+---
+
+## 5. REST API Overview (`http://localhost:8000`)
+
+| Method & Endpoint | Description |
+| :--- | :--- |
+| `GET /api/health` | Service health and LLM configuration status |
+| `GET /api/contract` | Active policy contract clauses (`C-*`) |
+| `GET /api/dossiers` | Available sample/test dossiers |
+| `POST /api/analyze/upload` | Upload a dossier folder or individual files (`multipart/form-data`) and start analysis |
+| `POST /api/analyze/dossier` | Analyze an existing local dossier by path |
+| `GET /api/jobs/{job_id}` | Poll live job stage, progress, and final result |
+| `GET /api/jobs/{job_id}/files/{file_path}` | Serve or download an uploaded dossier attachment |
+| `GET /api/runs` | List saved result bundles in `results/` |
+| `GET /api/runs/{claim_id}` | Load a saved claim bundle (`evidence_store`, `decision`, `letter`, `metrics`) |
+| `GET /api/runs/{claim_id}/files/{scope}/{file_path}` | Serve or download source or generated bundle files |
+| `POST /api/runs/{claim_id}/review` | Record a human adjuster review override (`approve`, `deny`, `escalate_fraud`) |
+
+---
+
+## 6. Repository Structure & Documentation
+
+```text
+.
+├── VeriClaim/                              # Core application (backend, frontend & 4-phase AI engine)
+│   ├── models/                             # Pydantic data contracts (Claim, Policy, EvidenceStore, Decision)
+│   ├── tools/                              # File I/O, LiteLLM wrapper & BM25 contract clause retrieval
+│   ├── middleware/                         # Validation, evidence builder, policy gates, fraud rules & guardrails
+│   ├── engine/                             # Phases 1–4 modules & deterministic ENGINE_runner
+│   ├── backend/                            # FastAPI server, async job manager & Uvicorn entrypoint
+│   └── frontend/                           # Next.js + TailwindCSS web app (Upload, Waiting, Results, Dashboard)
+├── VeriClaim_architecture/                 # Architecture specs, data analysis & test catalogs
+│   ├── dirs_specifications.md              # Detailed breakdown of every VeriClaim/ module
+│   ├── tests_demonstration.md              # Catalog of all Phase 1–4 testing dossiers & expected outcomes
+│   ├── data_demonstartion.md               # Starter datasets, schemas & edge-case notes
+│   └── projectArchitecture.tldr            # Visual architecture diagram
+├── VeriClaim_implementation/TESTS/         # Automated test scripts for Phases 1–4 & smoke tests
+├── VeriClaim_ressources/                   # Hackathon brief, JSON contract schema & test dossiers (Phases 1–4)
+├── results/                                # Runtime output bundles per claim (starts empty)
+├── Makefile                                # Single command entrypoint for setup, run, build & tests
+├── pyproject.toml                          # Python dependencies (>=3.10)
+└── .env.example                            # Environment variable template
+```
+
+### Reference Documents
+- **Module Specifications:** [`VeriClaim_architecture/dirs_specifications.md`](VeriClaim_architecture/dirs_specifications.md)
+- **Test Dossiers Catalog (Phases 1–4):** [`VeriClaim_architecture/tests_demonstration.md`](VeriClaim_architecture/tests_demonstration.md)
+- **Dataset & Schema Analysis:** [`VeriClaim_architecture/data_demonstartion.md`](VeriClaim_architecture/data_demonstartion.md)
 - **EvidenceStore JSON Schema:** [`VeriClaim_ressources/Project_contracts/evidence-store.schema.json`](VeriClaim_ressources/Project_contracts/evidence-store.schema.json)
-- **Expected Outputs & Metrics:** [`VeriClaim_ressources/Project_requirements/RESULTS_EXPECTATIONS.md`](VeriClaim_ressources/Project_requirements/RESULTS_EXPECTATIONS.md)
-- **Evaluation Rubric & Protocol:** [`VeriClaim_ressources/Project_data/EVALUATION.md`](VeriClaim_ressources/Project_data/EVALUATION.md) & [`EVALUATOR_GUIDE.md`](VeriClaim_ressources/Project_data/EVALUATOR_GUIDE.md)
-- **Datasets & Privacy Rules:** [`VeriClaim_ressources/Project_data/DATASETS.md`](VeriClaim_ressources/Project_data/DATASETS.md) & [`VeriClaim_ressources/Project_data/vehide/README.md`](VeriClaim_ressources/Project_data/vehide/README.md)
-- **Submission & Git Workflow:** [`VeriClaim_ressources/Project_data/SUBMISSION.md`](VeriClaim_ressources/Project_data/SUBMISSION.md) & [`COLLABORATION.md`](VeriClaim_ressources/Project_data/COLLABORATION.md)
-
----
-
-## 6. How to Update This README as You Develop
-
-When adding a new phase, module, or test suite:
-1. Place files in the appropriate layer (`VeriClaim/`, `VeriClaim_architecture/`, `VeriClaim_implementation/`, or `VeriClaim_ressources/`).
-2. Update the **Directory Tree** (Section 1) only for major new modules/subdirectories.
-3. Update the **Roadmap & Component Registry** (Section 4) with status and file links.
-4. Keep detailed phase/test tables inside `VeriClaim_architecture/` and link them from Section 5.
+- **Project Brief & Architecture:** [`VeriClaim_ressources/Project_requirements/BRIEF.md`](VeriClaim_ressources/Project_requirements/BRIEF.md) & [`ARCHITECTURE.md`](VeriClaim_ressources/Project_requirements/ARCHITECTURE.md)
